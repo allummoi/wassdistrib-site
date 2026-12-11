@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAQ ALLUM’MOI – Questions fréquentes | WASS DISTRIB</title>
-<meta name="description" content="Toutes les réponses sur ALLUM’MOI, le mini briquet USB-C sans gaz : recharge, compatibilité iPhone et Android, batterie, où l’acheter, devenir revendeur.">
+<title>FAQ ALLUM’MOI – Mini briquet électrique USB-C | WASS DISTRIB</title>
+<meta name="description" content="Toutes les réponses sur ALLUM’MOI, le mini briquet électrique USB-C sans gaz : recharge, compatibilité iPhone et Android, batterie, où l’acheter, devenir revendeur.">
 <link rel="canonical" href="https://wassdistrib.fr/faq">
 <meta property="og:title" content="FAQ ALLUM’MOI – Questions fréquentes">
 <meta property="og:url" content="https://wassdistrib.fr/faq">
@@ -61,5 +61,18 @@ footer{background:#110f20;padding:26px 0;font-size:14px;color:var(--gris);text-a
 </div></section></main>
 <div class="tri"><span style="--c:var(--jaune)"></span><span style="--c:var(--violet)"></span><span style="--c:var(--bleu)"></span></div>
 <footer><div class="wrap">ALLUM’MOI — distribué par WASS DISTRIB · <a href="mailto:contact@wassdistrib.fr">contact@wassdistrib.fr</a> · +33 6 69 33 26 59</div></footer>
+<script>
+/* Statistiques de visites : sans cookies, sans adresse IP, rien de personnel */
+(function(){try{
+ if(location.hostname!=='wassdistrib.fr'&&location.hostname!=='www.wassdistrib.fr')return;
+ if(/bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent))return;
+ var s='',r=document.referrer;try{s=r?new URL(r).hostname.replace(/^www\./,''):''}catch(e){}
+ if(s===location.hostname.replace(/^www\./,''))s='';
+ var u=new URLSearchParams(location.search).get('utm_source');if(u)s=u;
+ fetch('https://jmvlwidduomkquxdhoze.supabase.co/rest/v1/rpc/compter_visite',{method:'POST',keepalive:true,
+  headers:{'Content-Type':'application/json','apikey':'sb_publishable_d4BfdPJLo7dUJhaxOm5ggg_ZlvtVpMa'},
+  body:JSON.stringify({p_page:location.pathname,p_source:s||'direct',p_appareil:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'ordinateur'})}).catch(function(){});
+}catch(e){}})();
+</script>
 </body>
 </html>

@@ -39,5 +39,18 @@ a.b:active{transform:translate(2px,2px);box-shadow:3px 3px 0 #000}
   <p class="n">WASS DISTRIB · Distributeur d’ALLUM’MOI</p>
 </main>
 <div class="tri"><span style="--c:var(--jaune)"></span><span style="--c:var(--violet)"></span><span style="--c:var(--bleu)"></span></div>
+<script>
+/* Statistiques de visites : sans cookies, sans adresse IP, rien de personnel */
+(function(){try{
+ if(location.hostname!=='wassdistrib.fr'&&location.hostname!=='www.wassdistrib.fr')return;
+ if(/bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent))return;
+ var s='',r=document.referrer;try{s=r?new URL(r).hostname.replace(/^www\./,''):''}catch(e){}
+ if(s===location.hostname.replace(/^www\./,''))s='';
+ var u=new URLSearchParams(location.search).get('utm_source');if(u)s=u;
+ fetch('https://jmvlwidduomkquxdhoze.supabase.co/rest/v1/rpc/compter_visite',{method:'POST',keepalive:true,
+  headers:{'Content-Type':'application/json','apikey':'sb_publishable_d4BfdPJLo7dUJhaxOm5ggg_ZlvtVpMa'},
+  body:JSON.stringify({p_page:location.pathname,p_source:s||'direct',p_appareil:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'ordinateur'})}).catch(function(){});
+}catch(e){}})();
+</script>
 </body>
 </html>
