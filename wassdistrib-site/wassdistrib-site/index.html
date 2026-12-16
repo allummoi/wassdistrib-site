@@ -480,7 +480,7 @@ footer details p{margin-top:10px;max-width:70ch}
   <section class="proof">
     <div class="wrap">
       <p class="pre">Déjà commercialisé auprès de</p>
-      <p class="big" data-count="100">100</p>
+      <p class="big" data-count="53">53</p>
       <p class="lbl">bureaux de tabac.</p>
     </div>
     <div class="band" data-r><p>Place au développement national.</p></div>
@@ -670,8 +670,8 @@ const FX=(()=>{
   document.querySelectorAll('.pform input,.pform select').forEach(i=>i.addEventListener('focus',()=>FX.tick(.08)));
   document.querySelectorAll('.prob .w,.hook,.step,.go').forEach(el=>new MutationObserver((m,o)=>{if(el.classList.contains('in')){o.disconnect();setTimeout(()=>FX.pop(),parseFloat(getComputedStyle(el).transitionDelay)*1000||0)}}).observe(el,{attributes:true,attributeFilter:['class']}));
 }
-window.__TAB=100;
-{const big=document.querySelector('[data-count]');fetch('https://script.google.com/macros/s/AKfycbwRgImDq8CnrLV5Od39SgEIrsF-4Cdx7v8uQXgbJlaO6tfcbMR1mKhcbFy8JxyT_X_Y/exec?a=get').then(r=>r.json()).then(d=>{const n=parseInt(d&&d.count,10);if(n>=100){window.__TAB=n;if(big&&big.dataset.done)big.textContent=n;else if(big&&!big.textContent.match(/^0$/))big.textContent=n}}).catch(()=>{})}
+window.__TAB=53;
+{const big=document.querySelector('[data-count]');fetch('https://script.google.com/macros/s/AKfycbwRgImDq8CnrLV5Od39SgEIrsF-4Cdx7v8uQXgbJlaO6tfcbMR1mKhcbFy8JxyT_X_Y/exec?a=get').then(r=>r.json()).then(d=>{const n=parseInt(d&&d.count,10);if(n>=1){window.__TAB=n;if(big&&big.dataset.done)big.textContent=n;else if(big&&!big.textContent.match(/^0$/))big.textContent=n}}).catch(()=>{})}
 const f=document.querySelector('.pform'),msg=f.querySelector('.fmsg');
 f.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -696,7 +696,7 @@ f.addEventListener('submit',async e=>{
     big.textContent='0';
     const co=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;co.disconnect();
       const t0=performance.now(),D=1400;
-      const step=t=>{const p=Math.min(1,(t-t0)/D);const nv=Math.round((window.__TAB||100)*(1-Math.pow(1-p,3)));if(nv!==+big.textContent&&nv%4===0)FX.tick(.07);big.textContent=nv;if(p<1)requestAnimationFrame(step);else{FX.ting(.7);big.dataset.done='1';big.textContent=window.__TAB||100}};
+      const step=t=>{const p=Math.min(1,(t-t0)/D);const nv=Math.round((window.__TAB||53)*(1-Math.pow(1-p,3)));if(nv!==+big.textContent&&nv%4===0)FX.tick(.07);big.textContent=nv;if(p<1)requestAnimationFrame(step);else{FX.ting(.7);big.dataset.done='1';big.textContent=window.__TAB||53}};
       requestAnimationFrame(step)},{threshold:.5});
     co.observe(big);
   }
