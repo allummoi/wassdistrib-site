@@ -52,6 +52,8 @@ a.b:active{transform:translate(2px,2px);box-shadow:3px 3px 0 #000}
  try{moi=localStorage.getItem('wd_moi')==='1'}catch(e){}
  var sup=(Q.get('s')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,30);
  if(Q.has('moi')||Q.has('s')){try{Q.delete('moi');Q.delete('s');var q=Q.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash)}catch(e){}}
+ /* ouvert depuis une icône d'écran d'accueil (appli) : jamais compté */
+ try{if(window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches)moi=true}catch(e){}
  if(moi)return;
  if(location.hostname!=='wassdistrib.fr'&&location.hostname!=='www.wassdistrib.fr')return;
  if(/bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent))return;
