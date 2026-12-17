@@ -1,0 +1,14 @@
+# Adresses par support : le site s'ouvre normalement et la visite est comptée pour ce support
+/carte      /?s=carte      302
+/cartes     /?s=carte      302
+/google     /?s=google     302
+/pinterest  /?s=pinterest  302
+/comptoir   /?s=comptoir   302
+/flyer      /?s=flyer      302
+/snap       /?s=snapchat   302
+/insta      /?s=instagram  302
+/tiktok     /?s=tiktok     302
+/linkedin   /?s=linkedin   302
+/europages  /?s=europages  302
+/qr         /?s=qrcode     302
+/presentoir /?s=presentoir 302
