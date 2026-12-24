@@ -289,7 +289,7 @@ footer details p{margin-top:10px;max-width:70ch}
 @media (max-width:819px){
   .colors{gap:12px}
   .colors>div:first-child{display:contents}
-  .colors h2{order:1}.colors .sub{order:2}.colors .stage{order:3;min-height:0;padding:10px 0}.colors .picker{order:4;margin:6px 0 4px}.colors .facts{order:5}
+  .colors h2{order:1}.colors .sub{order:2}.colors .stage{order:3;min-height:0;padding:10px 0}.colors .picker{order:4;margin:6px 0 4px}.colors .facts{order:5}.colors .photos{order:6;margin-top:8px}
   .stage img,.ruler{height:230px}
 }
 .bab{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 16px;margin-top:6px}
@@ -332,10 +332,10 @@ footer details p{margin-top:10px;max-width:70ch}
 .fgrp summary::after{content:"+";color:var(--jaune);font-weight:900;font-size:22px;line-height:1}
 .fgrp details[open] summary::after{content:"−"}
 .fgrp details p{color:var(--gris);font-size:15.5px;padding:0 0 14px}
-.photos{list-style:none;margin:32px 0 0;padding:0 0 8px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-.photos li{flex:0 0 200px;scroll-snap-align:start}
-.photos img{display:block;width:100%;height:auto;border-radius:18px}
-@media (min-width:820px){.photos{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible}}
+.photos{list-style:none;margin:20px 0 0;padding:0;display:flex;gap:10px;width:350px;max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.photos::-webkit-scrollbar{display:none}
+.photos li{flex:0 0 110px;scroll-snap-align:start}
+.photos img{display:block;width:110px;height:110px;object-fit:cover;border-radius:14px}
 </style>
 </head>
 <body>
@@ -409,15 +409,6 @@ footer details p{margin-top:10px;max-width:70ch}
           <button data-c="rouge" aria-pressed="false" style="--c:#e0343f">Rouge</button>
         </div>
         <ul class="facts"><li>Moins de 3 cm</li><li>Alimenté par le téléphone</li><li>Système d’attache inclus</li><li>Mini dragonne</li></ul>
-      </div>
-      <div class="stage">
-        <figure>
-          <img id="pick" src="images/allummoi-mini-briquet-electrique-noir.webp" alt="Mini briquet USB-C ALLUM’MOI coloris noir, avec sa mini dragonne" width="263" height="640" loading="lazy">
-          <figcaption class="ruler" aria-label="Moins de 3 centimètres"><span>&lt; 3 cm</span></figcaption>
-        </figure>
-      </div>
-    </div>
-    <div class="wrap">
       <ul class="photos" aria-label="Photos du mini briquet ALLUM’MOI" tabindex="0">
         <li><img src="images/allummoi-mini-briquet-usb-c-presentoir-5-coloris.webp" alt="Présentoir ALLUM’MOI rempli de pochons et cinq coloris du mini briquet USB-C : or, argent, noir, bleu et rouge" width="1254" height="1254" loading="lazy"></li>
         <li><img src="images/allummoi-mini-briquet-usb-c-pochon-officiel-jaune.webp" alt="Packaging officiel ALLUM’MOI : pochon jaune du mini briquet USB-C avec sa mini dragonne, sans gaz et sans flamme" width="1254" height="1254" loading="lazy"></li>
@@ -425,6 +416,13 @@ footer details p{margin-top:10px;max-width:70ch}
         <li><img src="images/allummoi-mini-briquet-usb-c-porte-cles-trousseau.webp" alt="Briquet USB-C porte-clés ALLUM’MOI coloris or, accroché à un trousseau de clés" width="1254" height="1254" loading="lazy"></li>
         <li><img src="images/allummoi-presentoir-comptoir-briquet-usb-c.webp" alt="Boîte présentoir de comptoir ALLUM’MOI pour bureaux de tabac, mini briquet USB-C distribué par WASS DISTRIB" width="1254" height="1254" loading="lazy"></li>
       </ul>
+      </div>
+      <div class="stage">
+        <figure>
+          <img id="pick" src="images/allummoi-mini-briquet-electrique-noir.webp" alt="Mini briquet USB-C ALLUM’MOI coloris noir, avec sa mini dragonne" width="263" height="640" loading="lazy">
+          <figcaption class="ruler" aria-label="Moins de 3 centimètres"><span>&lt; 3 cm</span></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -630,7 +628,7 @@ footer details p{margin-top:10px;max-width:70ch}
     <div class="foot-top">
       <div>
         <p class="fname"><strong>ALLUM’MOI</strong> — distribué par <strong>WASS DISTRIB</strong></p>
-        <p class="fsub">Lyon, France. Illustrations non contractuelles. <a href="/images-officielles">Images officielles</a></p>
+        <p class="fsub">Lyon, France. Illustrations non contractuelles.</p>
       </div>
       <img class="wdlogo" src="images/logo-wass-distrib-pied-de-page.webp" alt="Logo WASS DISTRIB" width="360" height="308" loading="lazy">
     </div>
@@ -776,6 +774,20 @@ f.addEventListener('submit',async e=>{
   if(!k||(last[k]&&Date.now()-last[k]<2000))return;last[k]=Date.now();
   ville.then(function(v){send('compter_clic',{p_bouton:k,p_page:location.pathname,p_ville:v})})},true);
 }catch(e){}})();
+</script>
+<script>
+(function(){
+  const c=document.querySelector('.photos');
+  if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let stop=false;
+  ['pointerenter','pointerdown','touchstart','focus'].forEach(e=>c.addEventListener(e,()=>stop=true,{passive:true}));
+  c.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')stop=false});
+  setInterval(()=>{
+    if(stop||document.hidden)return;
+    const fin=c.scrollLeft+c.clientWidth>=c.scrollWidth-4;
+    c.scrollTo({left:fin?0:c.scrollLeft+120,behavior:'smooth'});
+  },2500);
+})();
 </script>
 </body>
 </html>
