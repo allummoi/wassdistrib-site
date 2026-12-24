@@ -1,36 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>https://wassdistrib.fr/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-usb-c-presentoir-5-coloris.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-usb-c-pochon-officiel-jaune.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-usb-c-branche-telephone.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-usb-c-porte-cles-trousseau.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-presentoir-comptoir-briquet-usb-c.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-electrique-usb-c-hero.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-electrique-noir.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://wassdistrib.fr/images-officielles</loc>
-    <lastmod>2026-12-24</lastmod>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-usb-c-presentoir-5-coloris.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-electrique-or.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-electrique-argent.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-electrique-noir.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-electrique-bleu.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-electrique-rouge.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-usb-c-pochon-officiel-jaune.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-presentoir-comptoir-briquet-usb-c.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-usb-c-branche-telephone.webp</image:loc></image:image>
-    <image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-usb-c-porte-cles-trousseau.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://wassdistrib.fr/faq</loc>
-    <lastmod>2026-12-24</lastmod>
-  </url>
-  <url>
-    <loc>https://wassdistrib.fr/contact</loc>
-    <lastmod>2026-12-24</lastmod>
-  </url>
+  <url><loc>https://wassdistrib.fr/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority><image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-usb-c-pochon-et-5-coloris.webp</image:loc></image:image><image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-usb-c-5-coloris.webp</image:loc></image:image><image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-usb-c-pochon-jaune.webp</image:loc></image:image><image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-usb-c-branche-sur-telephone.webp</image:loc></image:image><image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-usb-c-porte-cles.webp</image:loc></image:image><image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-usb-c-sans-gaz-sans-flamme.webp</image:loc></image:image><image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-electrique-usb-c-hero.webp</image:loc></image:image><image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-electrique-or.webp</image:loc></image:image><image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-electrique-argent.webp</image:loc></image:image><image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-electrique-noir.webp</image:loc></image:image><image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-electrique-bleu.webp</image:loc></image:image><image:image><image:loc>https://wassdistrib.fr/images/allummoi-mini-briquet-electrique-rouge.webp</image:loc></image:image></url>
+  <url><loc>https://wassdistrib.fr/faq</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://wassdistrib.fr/contact</loc><lastmod>2026-12-14</lastmod><priority>0.5</priority></url>
 </urlset>
