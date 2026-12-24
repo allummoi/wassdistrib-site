@@ -16,4 +16,17 @@ https://allummoi-wassdistrib.netlify.app/*  https://wassdistrib.fr/:splat  301!
 /qr         /?s=qrcode     302
 /presentoir /?s=presentoir 302
 
+# Anciennes images remplacées
+/images/allummoi-mini-briquet-usb-c-5-coloris.webp  /images/allummoi-mini-briquet-usb-c-presentoir-5-coloris.webp  301
+/images/allummoi-mini-briquet-usb-c-coloris-or.webp  /images/allummoi-mini-briquet-usb-c-presentoir-5-coloris.webp  301
+/images/allummoi-mini-briquet-usb-c-pochon-boite-5-coloris.webp  /images/allummoi-mini-briquet-usb-c-presentoir-5-coloris.webp  301
+/images/allummoi-mini-briquet-usb-c-pochon-jaune.webp  /images/allummoi-mini-briquet-usb-c-pochon-officiel-jaune.webp  301
+/images/allummoi-mini-briquet-usb-c-pochon-et-5-coloris.webp  /images/allummoi-mini-briquet-usb-c-pochon-officiel-jaune.webp  301
+/images/allummoi-mini-briquet-usb-c-packaging-pochon-officiel.webp  /images/allummoi-mini-briquet-usb-c-pochon-officiel-jaune.webp  301
+/images/allummoi-mini-briquet-usb-c-branche-sur-telephone.webp  /images/allummoi-mini-briquet-usb-c-branche-telephone.webp  301
+/images/allummoi-mini-briquet-usb-c-sans-gaz-sans-flamme.webp  /images/allummoi-mini-briquet-usb-c-branche-telephone.webp  301
+/images/allummoi-mini-briquet-usb-c-porte-cles.webp  /images/allummoi-mini-briquet-usb-c-porte-cles-trousseau.webp  301
+/images/allummoi-presentoir-20-mini-briquets-usb-c.webp  /images/allummoi-presentoir-comptoir-briquet-usb-c.webp  301
+/images/allummoi-mini-briquet-usb-c-5-coloris-apercu.jpg  /images/allummoi-mini-briquet-usb-c-presentoir-5-coloris-apercu.jpg  301
+
 /photos     /images-officielles 301
