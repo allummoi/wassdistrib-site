@@ -1,3 +1,6 @@
+# Une seule adresse officielle pour Google et Bing : l'adresse technique Netlify renvoie vers wassdistrib.fr
+https://allummoi-wassdistrib.netlify.app/*  https://wassdistrib.fr/:splat  301!
+
 # Adresses par support : le site s'ouvre normalement et la visite est comptée pour ce support
 /carte      /?s=carte      302
 /cartes     /?s=carte      302
@@ -12,3 +15,5 @@
 /europages  /?s=europages  302
 /qr         /?s=qrcode     302
 /presentoir /?s=presentoir 302
+
+/photos     /images-officielles 301
