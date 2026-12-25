@@ -27,137 +27,154 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --nuit:#1d1840; --nuit2:#2b2452; --noir:#0e0d14;
-  --jaune:#fadc4a; --violet:#9b7bf0; --bleu:#67c3ee;
-  --blanc:#f8f8fa; --gris:#bdb8d8;
-  --r:22px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Montserrat,system-ui,sans-serif;color:var(--blanc);background:linear-gradient(180deg,var(--nuit),var(--nuit2) 60%,var(--nuit));line-height:1.55;overflow-x:hidden}
-img,svg{display:block;max-width:100%}
-img{height:auto}
-a{color:inherit}
+/* Couleurs, boutons et bandeau repris du site actuel */
+:root{color-scheme:dark;--r:22px;--nuit:#1d1840;--nuit2:#2b2452;--noir:#0e0d14;--jaune:#fadc4a;--violet:#9b7bf0;--bleu:#67c3ee;--blanc:#f8f8fa;--gris:#bdb8d8}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--blanc);background:var(--nuit);line-height:1.55;overflow-x:clip}
+.film body{background:#000}
 :focus-visible{outline:3px solid var(--jaune);outline-offset:3px;border-radius:8px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h2{font-weight:900;font-size:clamp(28px,7.9vw,60px);line-height:1.04;letter-spacing:-.01em}
+.sub{color:var(--gris);font-size:clamp(15px,1.5vw,18px);max-width:46ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;font:800 15px Montserrat,sans-serif;text-decoration:none;border-radius:999px;padding:14px 24px;border:0;cursor:pointer;color:var(--noir);box-shadow:4px 4px 0 #000;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.btn-j{background:var(--jaune)}.btn-o{background:var(--violet)}.btn-s{padding:12px 18px;font-size:13px}
 
-/* stripes */
-.stripes{height:18px;background:repeating-linear-gradient(-45deg,#151227 0 13px,#322d52 13px 26px)}
-.tri{display:grid;grid-template-columns:repeat(3,1fr);height:44px}
-.tri span{background:repeating-linear-gradient(-45deg,var(--noir) 0 15px,var(--c) 15px 30px)}
+/* bandeau du haut : son, WhatsApp et tarifs toujours visibles */
+.stripes{position:relative;z-index:4;height:18px;background:repeating-linear-gradient(-45deg,#151227 0 13px,#322d52 13px 26px)}
+header{position:sticky;top:0;z-index:20;background:rgba(22,18,48,.97)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.brand{white-space:nowrap;font-weight:900;font-size:clamp(15px,4.2vw,22px);color:var(--jaune);text-decoration:none}
+.brand small{display:block;font-size:clamp(7px,2vw,9px);font-weight:700;color:var(--gris);letter-spacing:.1em;margin-top:-2px}
+.navr{display:flex;align-items:center;gap:8px}
+.snd{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.25);background:transparent;color:var(--jaune);cursor:pointer}
+.wa{background:var(--violet);color:var(--noir);border-color:transparent}
+.snd .off,.snd[aria-pressed=false] .on{display:none}.snd[aria-pressed=false] .off{display:inline}.snd[aria-pressed=false]{color:var(--gris)}
 
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(22,18,48,.86);backdrop-filter:blur(10px)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
-.brand{white-space:nowrap;font-weight:900;font-size:clamp(17px,4.6vw,22px);color:var(--jaune);text-decoration:none;letter-spacing:.01em}
-.brand small{display:block;font-size:9px;font-weight:700;color:var(--gris);letter-spacing:.12em;margin-top:-2px;white-space:nowrap}
-.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;font:800 15px Montserrat,sans-serif;text-decoration:none;border-radius:999px;padding:14px 24px;border:0;cursor:pointer;transition:transform .15s}
-.btn:active{transform:scale(.97)}
-.btn-j{background:var(--jaune);color:var(--noir)}
-.btn-o{background:transparent;color:var(--blanc);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-.btn-s{padding:10px 18px;font-size:13px}
+/* décor fixe : fond, rayons, rayures de transition, puis la scène 3D par-dessus */
+#decor,#scene{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;pointer-events:none}
+#decor{display:none;overflow:hidden;background:linear-gradient(180deg,#0f0c26,#1a1540 60%,#0f0c26);opacity:0}
+#scene{display:none;z-index:1}
+.film #decor,.film #scene{display:block}
+main,.hero,section{position:relative}
+main{z-index:2}
 
-.navr{display:flex;align-items:center;gap:10px}
-.snd{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.25);background:transparent;color:var(--jaune);cursor:pointer}
-.snd .off{display:none}.snd[aria-pressed="false"] .on{display:none}.snd[aria-pressed="false"] .off{display:inline}.snd[aria-pressed="false"]{color:var(--gris)}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:56px 0 0}
-.rays{position:absolute;left:50%;top:58%;width:1800px;height:1800px;translate:-50% -50%;
-  background:repeating-conic-gradient(from 0deg,rgba(214,170,60,.17) 0 8deg,transparent 8deg 25.7deg);
-  mask:radial-gradient(circle,#000 0 22%,transparent 55%);animation:spin 60s linear infinite;pointer-events:none}
-@keyframes spin{to{rotate:360deg}}
-.hero-grid{position:relative;display:grid;gap:10px;align-items:center}
-.ask{font-weight:900;font-size:clamp(26px,5vw,40px);letter-spacing:.02em}
-.band{position:relative;background:var(--noir);transform:rotate(-3deg);margin:18px -40px 26px;padding:10px 40px 14px;border-top:7px solid var(--violet);border-bottom:7px solid var(--bleu)}
-.band h1{font-weight:900;color:var(--jaune);font-size:clamp(58px,13vw,132px);line-height:1;letter-spacing:-.01em;text-shadow:5px 5px 0 #000}
-.lead{font-size:clamp(17px,2.4vw,21px);font-weight:600;max-width:34ch}
+/* 1. T'as du feu ? */
+.hero{padding-top:22px;overflow-x:clip}
+.grid{display:flex;flex-direction:column;padding-bottom:36px}
+.txt{display:contents}
+.ask{order:1;font-weight:900;font-size:clamp(26px,5vw,40px);letter-spacing:.02em}
+.band{order:2;position:relative;background:var(--noir);transform:rotate(-3deg);margin:10px -40px 0;padding:8px 40px 12px;border-top:7px solid var(--violet);border-bottom:7px solid var(--bleu)}
+h1{font-weight:900;color:var(--jaune);font-size:clamp(46px,14.6vw,132px);line-height:1;letter-spacing:-.01em;text-shadow:5px 5px 0 #000}
+.lead{order:4;margin-top:20px;font-size:clamp(17px,2.4vw,21px);font-weight:600;max-width:34ch}
 .lead b{color:var(--jaune)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
-.hero-art{position:relative;z-index:3;display:grid;place-items:center;min-height:440px;padding:64px 0 76px}
-.float{animation:float 4s ease-in-out infinite;width:100%;display:grid;place-items:center}
-@keyframes float{50%{translate:0 -14px}}
-.hero-art img{width:min(380px,88vw);rotate:-14deg;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
-.tag{position:absolute;z-index:2;font-weight:800;font-size:14px;white-space:nowrap;border-radius:999px;padding:7px 14px;color:var(--noir)}
-.tag.t1{background:var(--jaune);top:10px;left:4%;rotate:-6deg}
-.tag.t2{background:var(--violet);color:#fff;top:18px;right:4%;rotate:5deg}
-.tag.t3{background:var(--bleu);bottom:16px;left:50%;translate:-50% 0;rotate:-3deg}
+.cta{order:5;display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.art{order:3;position:relative;height:385px;margin-inline:-20px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.film .art{cursor:grab}.film .art.drag{cursor:grabbing}
+.art img{position:absolute;left:50%;top:46%;translate:-50% -50%;height:290px;width:auto;rotate:14deg}
+.film .art img{visibility:hidden}
+.tag{position:absolute;font-weight:800;font-size:14px;white-space:nowrap;border-radius:999px;padding:6px 14px;color:var(--noir);pointer-events:none}
+.t1{background:var(--jaune);top:22px;left:20px;rotate:-6deg}
+.t2{background:var(--violet);top:58px;left:12px;rotate:4deg}
+.t3{background:var(--bleu);bottom:64px;left:20px;rotate:-3deg}
+.t3.bam{animation:bam .6s}
+@keyframes bam{35%{scale:1.4;rotate:5deg}}
+#go{display:none;position:absolute;left:50%;bottom:0;translate:-50% 0;min-height:48px}
+.film #go{display:inline-flex}
+#go.hot{background:var(--noir);color:var(--jaune);cursor:default}
+.intro .hero :is(.ask,.lead,.cta,.tag,#go){opacity:0}
+.intro .band{visibility:hidden}
+.hero :is(.ask,.lead,.cta,.tag,#go){transition:opacity .5s .25s}
+.claque .band{animation:claque .42s cubic-bezier(.2,.9,.3,1.2)}
+/* lettres : elles arrivent une par une et claquent */
+.mot{display:inline-block;white-space:nowrap}.l{display:inline-block}
+.arrive .l{opacity:0}.arrive.la .l{animation:lettre .42s cubic-bezier(.2,.9,.3,1.35) calc(var(--i)*26ms) both}
+@keyframes lettre{0%{opacity:0;transform:translateY(-.7em) rotate(-14deg) scale(1.9)}60%{opacity:1;transform:translateY(.05em) scale(.94)}100%{opacity:1;transform:none}}
+.claque h1 .l{animation:lettre .4s cubic-bezier(.2,.9,.3,1.35) calc(var(--i)*55ms) both}
 
-/* sections */
-section{padding:84px 0}
-h2{font-weight:900;font-size:clamp(34px,6vw,60px);line-height:1.04;letter-spacing:-.01em;margin-bottom:18px}
-h3{font-weight:900;font-size:22px;line-height:1.2;margin-bottom:6px}
-p.sub{color:var(--gris);font-size:18px;max-width:58ch}
+@keyframes pose{0%{transform:scale(1.35)}60%{transform:scale(.93)}100%{transform:none}}
+@keyframes claque{0%{transform:rotate(-14deg) scale(2.6);opacity:0}55%{transform:rotate(-1deg) scale(.95);opacity:1}100%{transform:rotate(-3deg)}}
 
-/* problem */
-.prob{text-align:center}
-.prob .w{display:block;font-weight:900;font-size:clamp(54px,12vw,120px);line-height:.98;text-shadow:5px 5px 0 #000}
-.prob .w:nth-child(1){color:var(--jaune);rotate:-3deg}
-.prob .w:nth-child(2){color:var(--violet);rotate:2deg}
-.prob .w:nth-child(3){color:var(--bleu);rotate:-2deg}
-.prob p{margin:30px auto 0;font-size:20px;font-weight:700;max-width:30ch}
-.prob .hook{display:inline-block;margin-top:14px;background:var(--bleu);color:var(--noir);font-weight:900;font-size:26px;padding:6px 18px;rotate:-2deg}
+/* 2. Perdus, volés, vidés : tout sur une seule page */
+.prob{text-align:center;padding:clamp(30px,6vh,80px) 0 0}
+.w{display:block;width:fit-content;margin-inline:auto;font-weight:900;font-size:clamp(50px,min(15.5vw,8.6vh),120px);line-height:.98;text-shadow:5px 5px 0 #000}
+.w1{color:var(--jaune);rotate:-3deg}.w2{color:var(--violet);rotate:2deg}.w3{color:var(--bleu);rotate:-2deg}
+.fin{margin-top:clamp(16px,3.2vh,34px)}
+.fin p{margin:0 auto clamp(8px,1.6vh,14px);font-size:clamp(18px,2.2vw,24px);font-weight:700;max-width:30ch;line-height:1.4}
+.hook{display:inline-block;background:var(--bleu);color:var(--noir);font-weight:900;font-size:26px;line-height:1.3;padding:8px 20px;rotate:-2deg;white-space:nowrap}
+.film .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
 
-/* colors */
-.colors{display:grid;gap:40px;align-items:center}
-.picker{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
-.picker button{font:800 15px Montserrat,sans-serif;border-radius:999px;padding:11px 20px;border:2px solid rgba(255,255,255,.25);background:transparent;color:var(--blanc);cursor:pointer}
-.picker button[aria-pressed="true"]{border-color:transparent;background:var(--c);color:var(--noir)}
-.picker button[data-c="noir"][aria-pressed="true"]{color:#fff;background:#3b3a44;box-shadow:inset 0 0 0 2px #8f8da3}
-.picker button[data-c="bleu"][aria-pressed="true"],.picker button[data-c="rouge"][aria-pressed="true"]{color:#fff}
-.stage{position:relative;display:grid;place-items:center;min-height:420px;border-radius:var(--r);background:radial-gradient(circle at 50% 45%,rgba(250,220,74,.18),transparent 60%)}
-.stage figure{display:flex;align-items:center;gap:26px}
-.stage img{height:min(380px,82vw);width:auto}
-.ruler{position:relative;height:min(380px,82vw);width:16px;background:repeating-linear-gradient(0deg,var(--jaune) 0 2px,transparent 2px 11px);border-left:4px solid var(--jaune)}
-.ruler span{position:absolute;left:28px;top:50%;translate:0 -50%;white-space:nowrap;font-weight:900;font-size:17px;color:var(--jaune)}
-.facts{display:flex;flex-wrap:wrap;gap:10px}
-.facts li{list-style:none;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.07)}
+/* animations du site actuel, reprises telles quelles */
+.film [data-o]{opacity:0;transform:translateY(34px) rotate(-1.5deg);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.film .w[data-o]{rotate:none;transform:scale(.5) rotate(-8deg)}
+.film [data-o].in{opacity:1;transform:none}
+.film .w1.in{rotate:-3deg}.film .w2.in{rotate:2deg}.film .w3.in{rotate:-2deg}
+.film .hook.in{animation:wiggle .5s .9s 2}
+@keyframes wiggle{25%{rotate:-8deg}75%{rotate:8deg}}
+.film .kick.in{animation:ignite 1.2s .2s 1}
+@keyframes ignite{0%,100%{text-shadow:4px 4px 0 #000}30%{text-shadow:4px 4px 0 #000,0 0 22px rgba(250,220,74,.9)}45%{text-shadow:4px 4px 0 #000}60%{text-shadow:4px 4px 0 #000,0 0 30px rgba(250,220,74,.8)}}
 
-/* install */
-.install{background:var(--noir);position:relative}
-.install h2 .b{color:var(--bleu)}
-.steps{display:grid;gap:22px;margin-top:34px;counter-reset:s}
-.step{position:relative;padding:28px 24px 26px;border-radius:var(--r);background:#17151f;border:2px solid #2a2738}
-.step .n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;color:var(--noir);background:var(--c);margin-bottom:16px}
-.step svg{width:100%;height:150px;margin-bottom:12px}
-.step p{color:var(--gris)}
-.go{margin-top:30px;text-align:right;font-weight:900;font-size:clamp(26px,4vw,38px);color:var(--jaune)}
+/* phrases du site entre les deux scènes */
+.val{text-align:center;padding:clamp(28px,5.5vh,70px) 0 clamp(50px,8vh,80px)}
+.kick{font-weight:900;font-size:clamp(30px,5.4vw,54px);line-height:1.05;color:var(--jaune);text-shadow:4px 4px 0 #000;max-width:18ch;margin:0 auto 10px}
+.stop{font-weight:800;font-size:clamp(18px,2.6vw,24px)}
+/* phrases et étiquettes : mêmes réglages que le site actuel */
+.stop{margin-bottom:34px}
+.marre{display:grid;gap:14px;justify-items:center;margin-bottom:34px}
+.marre p{font-weight:900;font-size:clamp(21px,3.4vw,32px);line-height:1.35;color:var(--blanc);max-width:20ch}
+.marre span{padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:no-repeat 0 92%/100% 40%;transition:background-size .8s cubic-bezier(.2,.8,.2,1) .35s}
+.film .marre p:not(.in) span{background-size:0% 40%}
+.marre p:nth-child(1) span{background-image:linear-gradient(rgba(250,220,74,.55),rgba(250,220,74,.55))}
+.marre p:nth-child(2) span{background-image:linear-gradient(rgba(155,123,240,.6),rgba(155,123,240,.6));transition-delay:.55s}
+.marre p:nth-child(3) span{background-image:linear-gradient(rgba(103,195,238,.55),rgba(103,195,238,.55));transition-delay:.75s}
+.bab{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 16px;margin-top:6px}
+.bab span{display:inline-block;color:var(--noir);font-weight:900;font-size:clamp(22px,4vw,30px);padding:6px 18px}
+.bab span:nth-child(1){background:var(--jaune);rotate:-2deg}.bab span:nth-child(2){background:var(--violet);rotate:1.5deg}.bab span:nth-child(3){background:var(--bleu);rotate:-1.5deg}
+.film .bab span.in{animation:popIn .5s cubic-bezier(.2,.9,.3,1.3) var(--d,0s) both}
+@keyframes popIn{0%{opacity:0;transform:scale(.6) rotate(-6deg)}70%{transform:scale(1.08) rotate(1deg)}100%{opacity:1;transform:none}}
 
-/* features */
-.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 18px;margin-top:36px}
-.feat{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.ic{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--c)}
-.ic svg{width:34px;height:34px}
-.feat strong{font-weight:900;font-size:17px;line-height:1.2}
-.safety{margin-top:54px;display:grid;gap:18px;padding:28px;border-radius:var(--r);background:rgba(14,13,20,.6);border:2px dashed rgba(250,220,74,.5)}
-.safety b{color:var(--jaune)}
-.safety p{font-size:15.5px;color:#ddd9ee;max-width:70ch}
+/* 3. Cinq coloris */
+#produit{padding:60px 0}
+.colors{display:grid;gap:14px}
+.picker{display:flex;gap:8px;flex-wrap:wrap}
+.picker button{font:800 14px Montserrat,sans-serif;min-height:44px;border-radius:999px;padding:8px 17px;border:2px solid #55507a;background:#1b1733;color:var(--blanc);cursor:pointer}
+.picker button[aria-pressed=true]{border-color:transparent;background:var(--c);color:var(--k,var(--noir))}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;list-style:none;font-weight:700;font-size:13.5px;line-height:1.3;color:var(--gris)}
+.facts li{position:relative;padding-left:14px}
+.facts li::before{content:"";position:absolute;left:0;top:.42em;width:7px;height:7px;border-radius:2px;background:var(--jaune)}
+.facts li:nth-child(2)::before{background:var(--violet)}.facts li:nth-child(3)::before{background:var(--bleu)}
+.stage{position:relative;display:grid;place-items:center;min-height:150px}
+.stage img{height:260px;width:auto}
+.film .stage img{display:none}
+.regle{position:absolute;left:50%;bottom:0;translate:-50% 0;height:14px;border-bottom:4px solid var(--jaune);background:repeating-linear-gradient(90deg,var(--jaune) 0 2px,transparent 2px 11px);width:200px}
+.regle b{position:absolute;left:50%;bottom:16px;translate:-50% 0;white-space:nowrap;font-weight:900;font-size:17px;color:var(--jaune)}
+@media(min-width:820px){h2{font-size:clamp(34px,5vw,60px)}}
+.film #produit{height:360vh;height:360svh;padding:0}
+.saut{order:6;justify-self:center;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:99px;font-weight:800;font-size:14px;text-decoration:none;color:var(--noir);background:var(--bleu);box-shadow:3px 3px 0 #000}.saut:active{transform:translate(3px,3px);box-shadow:none}
+.film .colors{height:100%;padding:84px 0 20px;grid-template-rows:auto auto 1fr auto auto auto}
+.colors>div:first-child{display:contents}.colors h2{order:1}.colors .sub{order:2}.stage{order:3}.picker{order:4}.facts{order:5}
+.finrub{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);height:44px}
+.finrub i{background:repeating-linear-gradient(-45deg,var(--noir) 0 15px,var(--c) 15px 30px)}
 
-/* proof */
-.proof{text-align:center;position:relative;overflow:hidden}
-.proof .big{font-weight:900;font-size:clamp(120px,26vw,260px);line-height:.9;color:var(--jaune);text-shadow:8px 8px 0 #000}
-.proof .lbl{font-weight:900;font-size:clamp(24px,4.4vw,44px)}
-.proof .pre{font-weight:800;color:var(--gris);font-size:18px;margin-bottom:6px}
-.proof .band{max-width:none;margin:46px -40px 0;transform:rotate(-2deg)}
-.proof .band p{font-weight:900;color:var(--jaune);font-size:clamp(26px,5vw,52px);line-height:1.05}
-
-/* pricing */
+@media(max-width:380px){.navr{gap:6px}.snd{width:40px;height:40px}.btn-s{padding:12px 11px}.brand small{letter-spacing:0}}
+html:not(.film) .t3{bottom:14px}html:not(.film) .stage{padding-bottom:52px}
+@media(max-width:480px){.picker{gap:6px}.picker button{padding:8px 11px;font-size:13px}}
+@media(max-height:640px) and (max-width:819px){.film .colors{gap:8px;padding-top:76px}.facts{display:none}}
+@media(min-width:820px){
+  .hero{padding-top:0}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;min-height:min(760px,calc(100vh - 84px));padding:30px 0}
+  .txt{display:block}.band{width:fit-content;margin:18px 0 0 -40px;transform-origin:left}
+  h1{font-size:clamp(70px,8.6vw,108px)}.lead{margin-top:34px}.cta{margin-top:26px}
+  .art{height:100%;min-height:520px;margin:0 -60px 0 0}
+  .t1{left:7%;top:4%}.t2{left:3%;top:11.5%}.t3{left:12%;bottom:17%}#go{bottom:12px;left:46%}
+  .colors,.film .colors{grid-template:none;grid-template-columns:1fr 1.1fr;align-items:center;gap:40px;padding:70px 0 0}
+  .saut{justify-self:start}.colors>div:first-child{display:grid;gap:22px}.stage,.film .stage{height:70%;min-height:380px}.facts{max-width:420px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .pro{display:grid;gap:40px;align-items:start}
-.boxart{position:relative;max-width:320px;margin-inline:auto}
-.boxart img{width:100%;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5))}
 .unit{display:inline-block;margin-top:18px;background:var(--bleu);color:var(--noir);font-weight:900;border-radius:999px;padding:8px 18px}
-table{width:100%;border-collapse:separate;border-spacing:0 12px}
-th{text-align:left;font-weight:700;font-size:13px;color:var(--gris);padding:0 22px}
-th:last-child{text-align:right}
-td{background:var(--noir);padding:20px 22px;font-weight:900;font-size:20px;border-top:2px solid #2d2a40;border-bottom:2px solid #2d2a40}
-td:first-child{border-left:2px solid #2d2a40;border-radius:999px 0 0 999px}
-td:last-child{border-right:2px solid #2d2a40;border-radius:0 999px 999px 0;text-align:right;color:var(--jaune);font-size:26px}
-td:last-child small{font-size:13px;color:var(--gris);font-weight:700;margin-left:4px}
-tr.best td{border-color:var(--jaune)}
-.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);margin-right:12px;vertical-align:1px}
 .deg{margin-top:14px;font-weight:900;font-size:18px;background:var(--noir);color:var(--jaune);display:inline-block;padding:10px 18px;rotate:-1.5deg;border-left:6px solid var(--violet)}
-
-.boxart svg{width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5))}
 .pform{margin-top:28px;padding:26px;border-radius:var(--r);background:var(--noir);border:2px solid #2d2a40;display:grid;gap:14px}
 .pform .note{color:var(--gris);font-size:15px}
 .grid2{display:grid;gap:14px}
@@ -169,15 +186,72 @@ tr.best td{border-color:var(--jaune)}
 .fmsg.ok{color:var(--jaune)}.fmsg.err{color:#ff9f8f}
 .alt{margin-top:14px;color:var(--gris);font-size:15px}
 .alt a{color:var(--jaune);font-weight:800}
-@media (min-width:600px){.grid2{grid-template-columns:1fr 1fr}}
-
-/* contact */
+  .pro{grid-template-columns:.8fr 1.2fr}
+.pform{position:relative;overflow:hidden;background:var(--nuit2);border:2px solid rgba(155,123,240,.45);box-shadow:8px 8px 0 #000;padding-top:40px}
+.pform::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(90deg,var(--jaune) 0 33.3%,var(--violet) 33.3% 66.6%,var(--bleu) 66.6%)}
+.pform h3{color:var(--jaune);font-size:24px;text-shadow:3px 3px 0 #000}
+.pform input,.pform select{background:rgba(14,13,20,.55);border-color:rgba(155,123,240,.35)}
+.pform .perks{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0 8px;font-weight:800;font-size:13px;list-style:none}
+.pform .perks li{color:var(--noir);background:var(--c);font-weight:900;padding:6px 12px;box-shadow:3px 3px 0 #000;rotate:-1.5deg}.pform .perks li:nth-child(2){rotate:1.2deg}
+/* grille tarifaire : la bande se déroule, les étiquettes se collent une par une, puis tout s'arrête */
+/* chaque case est une touche : elle s'enfonce au doigt, puis ressort avec une ombre en couleur une fois remplie */
+.pform input,.pform select{box-shadow:6px 6px 0 var(--o,var(--noir));transition:transform .16s,box-shadow .16s,border-color .16s}
+.pform .ok{--o:var(--k);border-color:var(--k)}
+.pform input:focus,.pform select:focus{transform:translate(6px,6px);box-shadow:0 0 0 var(--o,var(--noir))}
+.pform .grid2{gap:18px 20px}.pform button{transition:transform .12s,box-shadow .12s}.pform button:active{transform:translate(4px,4px);box-shadow:0 0 0 #000}
+@media(prefers-reduced-motion:reduce){.pform input,.pform select,.pform button{transition:none}}
+.film .pform::before{transform:scaleX(0);transform-origin:0 50%}.film .pform.vu::before{transform:none;transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
+.film .perks li{opacity:0;transform:scale(1.3)}
+.film .vu .perks li{opacity:1;transform:none;transition:transform .3s cubic-bezier(.3,.9,.4,1) var(--d),opacity .15s var(--d)}
+.vu .perks li{--d:1.1s}.vu .perks li:nth-child(2){--d:1.5s}.vu .perks li:nth-child(3){--d:1.9s}
+#pros{padding:90px 0;background:linear-gradient(180deg,transparent,rgba(43,36,82,.6) 45%,transparent)}
+#pros .pro{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;align-items:center}@media(min-width:900px){#pros .pro{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}#pros .pro>:first-child{position:sticky;top:96px}.boite{width:min(100%,380px)}}
+#pros{scroll-margin-top:60px;overflow-x:clip}
+/* Boîte : fond, 20 sachets, façade. Les sachets se rangent derrière la façade. */
+.boite{display:block;position:relative;width:min(100%,400px);margin:0 auto;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit;font:inherit}
+.boite::before{content:"";position:absolute;left:-4%;right:-4%;bottom:-3%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.boite img{display:block;position:relative}.boite .fond{width:100%;height:auto}
+.boite .avant{position:absolute;left:0;top:51.82%;width:100%}
+.boite .sac{--l:calc(34% + var(--t)*7%);position:absolute;width:var(--l);left:calc(50% + (var(--c) - 1)*var(--l)*1.015 + .4%);top:calc(38.6% + var(--t)*4.4%);filter:brightness(calc(.62 + var(--t)*.38))}
+.boite .x20{position:absolute;right:-1%;top:3%;width:21%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--jaune);color:var(--noir);border:4px solid var(--noir);font-weight:900;font-size:clamp(22px,6vw,32px);rotate:8deg}
+/* photo fixe : le dernier sachet est levé. En 3D, les 6 sachets de devant sont remplacés par la scène */
+.boite .sac:nth-last-of-type(2){transform:translateY(-40%) scale(1.07)}
+.boite.v3d .sac,.boite.v3d .avant{display:none}.boite.v3d .fond{visibility:hidden}
+.boite .scene{position:absolute;pointer-events:none;display:block}
+.boite{touch-action:pan-y}
+.boite.v3d .x20{transform:scale(1.3);opacity:0}.boite.v3d.plein .x20{transform:none;opacity:1;transition:transform .5s,opacity .4s}
+/* ---------- la suite du site, reprise telle quelle ---------- */
+.suite{padding:84px 0;overflow-x:clip}.suite h2{font-size:clamp(34px,6vw,60px);margin-bottom:18px}.suite .sub{font-size:18px;max-width:58ch}
+.suite img,.suite svg,footer img,.comptoir svg{display:block;max-width:100%}footer img{height:auto}
+.suite a,footer a{color:inherit}.suite .btn,footer .btn{color:var(--noir)}
+.suite h3{font-weight:900;font-size:22px;line-height:1.2;margin-bottom:6px}
+.install{background:var(--noir);position:relative}
+.install h2 .b{color:var(--bleu)}
+.steps{display:grid;gap:22px;margin-top:34px;counter-reset:s}
+.step{position:relative;padding:28px 24px 26px;border-radius:var(--r);background:#17151f;border:2px solid #2a2738}
+.step .n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;color:var(--noir);background:var(--c);margin-bottom:16px}
+.step svg{width:100%;height:150px;margin-bottom:12px}
+.step p{color:var(--gris)}
+.go{margin-top:30px;text-align:right;font-weight:900;font-size:clamp(26px,4vw,38px);color:var(--jaune)}
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 18px;margin-top:36px}
+.feat{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.ic{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--c)}
+.ic svg{width:34px;height:34px}
+.feat strong{font-weight:900;font-size:17px;line-height:1.2}
+.safety{margin-top:54px;display:grid;gap:18px;padding:28px;border-radius:var(--r);background:rgba(14,13,20,.6);border:2px dashed rgba(250,220,74,.5)}
+.safety b{color:var(--jaune)}
+.safety p{font-size:15.5px;color:#ddd9ee;max-width:70ch}
+.proof{text-align:center;position:relative;overflow:hidden}
+.proof .big{font-weight:900;font-size:clamp(120px,26vw,260px);line-height:.9;color:var(--jaune);text-shadow:8px 8px 0 #000}
+.proof .lbl{font-weight:900;font-size:clamp(24px,4.4vw,44px)}
+.proof .pre{font-weight:800;color:var(--gris);font-size:18px;margin-bottom:6px}
+.proof .band{max-width:none;margin:46px -40px 0;transform:rotate(-2deg)}
+.proof .band p{font-weight:900;color:var(--jaune);font-size:clamp(26px,5vw,52px);line-height:1.05}
 .mail{display:block;margin-top:8px;font-weight:800;font-size:clamp(18px,3.4vw,24px);color:var(--jaune);text-decoration:none}
 .contact{text-align:center}
 .contact h2{color:var(--jaune)}
 .contact .cta{justify-content:center}
 .tel{display:block;margin-top:18px;font-weight:900;font-size:clamp(26px,5vw,40px);text-decoration:none}
-
 footer{background:#110f20;padding:40px 0 30px;font-size:14px;color:var(--gris)}
 .foot-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:20px;border-bottom:1px solid #2a2740}
 .fname{font-size:15px;color:var(--gris)}
@@ -189,113 +263,9 @@ footer strong{color:var(--blanc)}
 footer details{margin-top:6px}
 footer summary{cursor:pointer;font-weight:700;color:var(--blanc)}
 footer details p{margin-top:10px;max-width:70ch}
-
-
-@media (min-width:820px){
-  .hero{padding-top:70px}
-  .hero-grid{grid-template-columns:1.1fr .9fr}
-  .hero-art{min-height:560px}
-  .hero-art img{width:100%;max-width:540px}
-  .stage img,.ruler{height:420px}
-  .colors{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:repeat(3,1fr)}
-  .feats{grid-template-columns:repeat(3,1fr)}
-  .safety{grid-template-columns:1fr 1fr}
-  .pro{grid-template-columns:.8fr 1.2fr}
-}
-
-/* ---------- animations (brand) ---------- */
-@keyframes slideL{from{opacity:0;transform:translateX(-40px)}}
-@keyframes bandIn{from{transform:rotate(-3deg) scaleX(0)}to{transform:rotate(-3deg) scaleX(1)}}
-@keyframes popIn{0%{opacity:0;transform:scale(.6) rotate(-6deg)}70%{transform:scale(1.08) rotate(1deg)}100%{opacity:1;transform:none}}
-@keyframes upIn{from{opacity:0;transform:translateY(24px)}}
-@keyframes drop{0%{opacity:0;transform:translateY(-220px) rotate(-30deg)}60%{opacity:1;transform:translateY(14px) rotate(4deg)}80%{transform:translateY(-6px)}100%{transform:none}}
-@keyframes stripes{to{background-position:84.85px 0}}
-@keyframes wiggle{25%{rotate:-8deg}75%{rotate:8deg}}
-@keyframes bob{50%{transform:translateY(6px)}}
-@keyframes pulse{50%{opacity:.35}}
-@keyframes swap{0%{transform:scale(.7) rotate(-14deg);opacity:.2}70%{transform:scale(1.06) rotate(3deg)}100%{transform:none;opacity:1}}
-.hero .ask{animation:slideL .6s .1s both}
-.hero .band{transform-origin:left center;animation:bandIn .55s .3s cubic-bezier(.2,.9,.3,1.2) both}
-.hero .band h1{animation:popIn .6s .7s both}
-.hero .lead{animation:upIn .6s 1s both}
-.hero .cta{animation:upIn .6s 1.15s both}
-.hero-art .float{animation:drop 1s .5s cubic-bezier(.3,.7,.4,1) both,float 4s 1.6s ease-in-out infinite}
-.hero-art .tag{animation:popIn .5s both}
-.tag.t1{animation-delay:1.3s}.tag.t2{animation-delay:1.5s}.tag.t3{animation-delay:1.7s}
-.tri span,.stripes{background-size:84.85px 84.85px;animation:stripes 3s linear infinite}
-.stripes{animation-duration:6s}
-[data-r]{opacity:0;transform:translateY(34px) rotate(-1.5deg);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
-[data-r].in{opacity:1;transform:none}
-.prob .w{display:block}
-.prob .w[data-r]{transform:scale(.5) rotate(-8deg)}
-.prob .w[data-r].in{transform:none}
-.prob .w:nth-child(1).in{rotate:-3deg}.prob .w:nth-child(2).in{rotate:2deg}.prob .w:nth-child(3).in{rotate:-2deg}
-.hook.in{animation:wiggle .5s .9s 2}
-.step .ar{animation:bob 1.4s ease-in-out infinite}
-.step .cv{animation:pulse 1.6s ease-in-out infinite}
 .feat .ic{transition:transform .2s}
-.feat:hover .ic{animation:wiggle .45s}
-.proof .band[data-r]{transform:translateX(60px) rotate(-2deg)}
-.proof .band[data-r].in{transform:rotate(-2deg)}
-#pick{animation:float 4s ease-in-out infinite}
-#pick.swap{animation:swap .55s cubic-bezier(.2,.9,.3,1.2),float 4s .55s ease-in-out infinite}
-.btn{transition:transform .15s,box-shadow .2s}
-.btn-j:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 8px 0 -2px var(--violet)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r]{opacity:1!important;transform:none!important}}
-
-.btn-j{box-shadow:4px 4px 0 #000}
-.btn-j:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:6px 6px 0 #000}
-.btn-j:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
-.pform{position:relative;overflow:hidden;background:var(--nuit2);border:2px solid rgba(155,123,240,.45);box-shadow:8px 8px 0 #000;padding-top:40px}
-.pform::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(90deg,var(--jaune) 0 33.3%,var(--violet) 33.3% 66.6%,var(--bleu) 66.6%)}
-.pform h3{color:var(--jaune);font-size:24px;text-shadow:3px 3px 0 #000}
-.pform input,.pform select{background:rgba(14,13,20,.55);border-color:rgba(155,123,240,.35)}
-.pform .perks{display:flex;flex-wrap:wrap;gap:8px 16px;margin:-2px 0 4px;font-weight:800;font-size:13px;list-style:none}
-.pform .perks li{padding-left:16px;position:relative}
-.pform .perks li::before{content:"";position:absolute;left:0;top:.38em;width:8px;height:8px;border-radius:2px;background:var(--c)}
-
-.btn-o{background:var(--violet);color:var(--noir);box-shadow:4px 4px 0 #000}
-.btn-o:hover{transform:translateY(-2px) rotate(1deg);box-shadow:6px 6px 0 #000}
-.btn-o:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
-
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:22px;max-width:420px}
-.facts li{list-style:none;font-weight:700;font-size:13.5px;line-height:1.3;padding:0 0 0 14px;border-radius:0;background:none;position:relative;color:var(--gris)}
-.facts li::before{content:"";position:absolute;left:0;top:.42em;width:7px;height:7px;border-radius:2px;background:var(--jaune)}
-.facts li:nth-child(2)::before{background:var(--violet)}.facts li:nth-child(3)::before{background:var(--bleu)}
-
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* valeur */
-.val{text-align:center}
+.feat.pose:hover .ic{animation:wiggle .45s}
 .install{background:transparent}
-.val .kick{font-weight:900;font-size:clamp(30px,5.4vw,54px);line-height:1.05;color:var(--jaune);text-shadow:4px 4px 0 #000;max-width:18ch;margin:0 auto 10px}
-.val .stop{font-weight:800;font-size:clamp(18px,2.6vw,24px);color:var(--blanc);margin-bottom:34px}
-.marre{display:grid;gap:14px;justify-items:center;margin-bottom:34px}
-.marre p{font-weight:900;font-size:clamp(21px,3.4vw,32px);line-height:1.35;color:var(--blanc);max-width:20ch}
-.marre p span{padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background-repeat:no-repeat;background-position:0 92%;background-size:0% 40%;transition:background-size .8s cubic-bezier(.2,.8,.2,1) .35s}
-.marre p.in span{background-size:100% 40%}
-.marre p:nth-child(1) span{background-image:linear-gradient(rgba(250,220,74,.55),rgba(250,220,74,.55))}
-.marre p:nth-child(2) span{background-image:linear-gradient(rgba(155,123,240,.6),rgba(155,123,240,.6));transition-delay:.55s}
-.marre p:nth-child(3) span{background-image:linear-gradient(rgba(103,195,238,.55),rgba(103,195,238,.55));transition-delay:.75s}
-.val{padding-top:24px}
-.val .kick.in{animation:ignite 1.2s .2s 1}
-@keyframes ignite{0%,100%{text-shadow:4px 4px 0 #000}30%{text-shadow:4px 4px 0 #000,0 0 22px rgba(250,220,74,.9)}45%{text-shadow:4px 4px 0 #000}60%{text-shadow:4px 4px 0 #000,0 0 30px rgba(250,220,74,.8)}}
-.bab span[data-r].in{animation:popIn .5s cubic-bezier(.2,.9,.3,1.3) var(--d,0s) both}
-.stage{transition:background .5s}
-@media (max-width:819px){
-  .colors{gap:12px}
-  .colors>div:first-child{display:contents}
-  .colors h2{order:1}.colors .sub{order:2}.colors .stage{order:3;min-height:0;padding:10px 0}.colors .picker{order:4;margin:6px 0 4px}.colors .facts{order:5}
-  .stage img,.ruler{height:230px}
-}
-.bab{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 16px;margin-top:6px}
-.bab span{display:inline-block;color:var(--noir);font-weight:900;font-size:clamp(22px,4vw,30px);padding:6px 18px}
-.bab span:nth-child(1){background:var(--jaune);rotate:-2deg}.bab span:nth-child(2){background:var(--violet);rotate:1.5deg}.bab span:nth-child(3){background:var(--bleu);rotate:-1.5deg}
-.bens{display:grid;gap:14px;text-align:left;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.ben{background:#17151f;border:2px solid #2a2738;border-radius:var(--r);padding:18px 20px;border-top:5px solid var(--c)}
-.ben b{display:block;color:var(--c);font-weight:900;font-size:17px;margin-bottom:4px}
-.ben p{color:#ddd9ee;font-size:15px}
-/* particuliers */
 .part{padding:20px 0 84px}
 .pbox{position:relative;overflow:hidden;background:var(--nuit2);color:var(--blanc);border:2px solid rgba(155,123,240,.45);border-radius:var(--r);padding:calc(clamp(26px,4vw,46px) + 14px) clamp(22px,4vw,46px) clamp(26px,4vw,46px);text-align:center;box-shadow:8px 8px 0 #000}
 .pbox::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(90deg,var(--jaune) 0 33.3%,var(--violet) 33.3% 66.6%,var(--bleu) 66.6%)}
@@ -306,7 +276,6 @@ footer details p{margin-top:10px;max-width:70ch}
 .pbox .btn-n{background:var(--jaune);color:var(--noir)}
 .pbox .btn-w{background:var(--violet);color:var(--noir);box-shadow:4px 4px 0 #000}
 .pbox .btn-n{box-shadow:4px 4px 0 #000}
-/* écran comptoir */
 .comptoir{position:fixed;inset:0;z-index:50;background:var(--nuit);display:none;overflow:auto}
 .comptoir.on{display:block}
 .comptoir .in2{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:70px 22px 40px}
@@ -317,7 +286,6 @@ footer details p{margin-top:10px;max-width:70ch}
 .comptoir .big{font-weight:900;font-size:clamp(22px,6vw,34px);color:var(--blanc);text-decoration:none;display:block}
 .comptoir .qr{background:#fff;padding:12px;border-radius:14px;width:190px;height:190px;display:grid;place-items:center;margin-top:6px}
 .comptoir .qr svg,.comptoir .qr img{width:100%;height:100%}
-/* FAQ */
 .faq h2{text-align:center}
 .faq .sub{text-align:center;margin:0 auto 28px}
 .fgrp{max-width:820px;margin:0 auto 26px}
@@ -328,93 +296,119 @@ footer details p{margin-top:10px;max-width:70ch}
 .fgrp summary::after{content:"+";color:var(--jaune);font-weight:900;font-size:22px;line-height:1}
 .fgrp details[open] summary::after{content:"−"}
 .fgrp details p{color:var(--gris);font-size:15.5px;padding:0 0 14px}
+.fgrp details ul{list-style:none;margin:0;padding:0 0 14px;color:var(--gris);font-size:15.5px;display:grid;gap:7px}.fgrp details li{padding-left:18px;position:relative}.fgrp details li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--jaune)}.fgrp details li strong{color:var(--blanc)}
+.proof .big{contain:layout}
+.suite.proof .band{order:0;width:auto;margin:46px -40px 0;padding:10px 40px 14px;transform-origin:50% 50%}
+.suite.faq .sub,.suite.contact .sub{margin-inline:auto}
+footer{position:relative;z-index:2}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}.feats{grid-template-columns:repeat(3,1fr)}.safety{grid-template-columns:1fr 1fr}}
+/* apparition douce, une seule fois ; rien ne bouge dans la version calme */
+.film .suite [data-r]{opacity:0;transform:translateY(22px);transition:opacity .5s var(--d,0s),transform .5s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.film .proof .band[data-r]{transform:translateY(22px) rotate(-2deg)}
+.film .suite [data-r].in{opacity:1;transform:none}.film .proof .band[data-r].in{transform:rotate(-2deg)}
+.step .ar{animation:none}
+/* ---------- installation en 3D : une étape à la fois ---------- */
+.film .install{height:125vh;height:125svh;padding:0}
+.film .install .wrap{height:100%;display:flex;flex-direction:column;padding:84px 0 16px}
+.film .install h2{font-size:clamp(28px,7.9vw,60px);margin-bottom:8px}.film .install .sub{font-size:clamp(15px,1.5vw,18px)}
+.film #instage{flex:1;min-height:0}
+.film .install .steps{position:relative;display:block;height:112px;margin:0}
+.film .suite.install .step{opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}.film .install .step{position:absolute;inset:0;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;gap:2px 14px;align-content:center;padding:14px 18px;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s;visibility:hidden}
+.film .suite.install .step.on{opacity:1;transform:none;visibility:visible}
+.film .install .step svg{display:none}.film .install .step .n{grid-row:1/3;align-self:center;margin:0}.film .install .step h3{margin:0;align-self:end}
+.film .suite.install .go{transition:opacity .15s,transform .28s cubic-bezier(.3,.9,.4,1);opacity:0;transform:scale(1.2)}.film .install .go{margin-top:8px;font-size:clamp(24px,4vw,38px);line-height:1.2;opacity:0;transform:scale(1.2);transition:opacity .15s,transform .28s cubic-bezier(.3,.9,.4,1)}.film .suite.install .go.on{opacity:1;transform:none}
+@media(min-width:820px){.film .install .wrap{display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:40px;padding:70px 0 0}.film .install .wrap>*{grid-column:1}.film .install h2{grid-row:2}.film .install .sub{grid-row:3}.film .install .steps{grid-row:4;margin-top:26px}.film .install .go{grid-row:5;margin-top:16px;text-align:left}.film #instage{grid-column:2;grid-row:1/7;height:84%;align-self:center}}
+
+/* ---------- « Pas un briquet de plus » : une grande pièce arrive, montre son idée, puis va se poser à sa place ---------- */
+.feats{position:relative}.feat{cursor:pointer;-webkit-tap-highlight-color:transparent}.ic{box-shadow:4px 4px 0 #000}
+.film .feat .ic{opacity:0}.film .feat strong{opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.film .feat.pose .ic{opacity:1}.film .feat.pose strong{opacity:1;transform:none}
+.piece{position:absolute;left:0;top:0;width:186px;height:186px;margin:-93px 0 0 -93px;z-index:3;pointer-events:none;perspective:900px;will-change:transform}
+.piece>div{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.piece i{position:absolute;inset:0;border-radius:50%;background:color-mix(in srgb,var(--c) 58%,#000)}
+.piece .face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:var(--c);box-shadow:inset 0 0 0 7px rgba(14,13,20,.16);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.piece .face svg{width:102px;height:102px}
+.piece .pile{transform:translateZ(-9px) rotateY(180deg)}.piece .avers{transform:translateZ(9px)}
+.onde{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;border:4px solid var(--c);pointer-events:none}
+.trace{position:absolute;z-index:2;pointer-events:none}.trace svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(4px 4px 0 #000);will-change:transform}.trace path{fill:none;stroke:var(--jaune);stroke-width:5.5;stroke-linecap:round;stroke-dasharray:1}.piece.spi svg *{animation:none!important}.piece svg *{transform-box:fill-box;transform-origin:center}
+.piece .bar{stroke-dasharray:1;animation:barre .24s .34s cubic-bezier(.5,0,.2,1) both}@keyframes barre{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.piece .usb{animation:entre .36s .26s cubic-bezier(.3,.9,.3,1.2) both}@keyframes entre{from{transform:translateX(-26px)}}
+.piece .chrono{stroke-dasharray:1;animation:barre .5s .22s linear both}
+.piece .cle{transform-box:view-box;transform-origin:12px 12px;animation:balance .6s .22s ease-out both}@keyframes balance{0%{transform:rotate(-38deg)}30%{transform:rotate(24deg)}55%{transform:rotate(-13deg)}78%{transform:rotate(6deg)}100%{transform:none}}
+.piece .tel{animation:prend .4s .26s cubic-bezier(.3,.9,.3,1.1) both}@keyframes prend{from{transform:translateY(24px) rotate(16deg)}}
+.piece .refait{transform-box:view-box;transform-origin:17px 17px;animation:refait .5s .24s cubic-bezier(.5,0,.2,1) both}@keyframes refait{from{transform:rotate(-360deg)}}
+/* la bande se déroule d'un bord à l'autre */
+.film .suite.proof .band[data-r]{opacity:1;transform:rotate(-2deg);clip-path:inset(-10px 100% -10px 0);transition:clip-path .9s .35s cubic-bezier(.5,0,.2,1)}.film .suite.proof .band[data-r].in{clip-path:inset(-10px 0 -10px 0)}
 </style>
+<script>
+// Film 3D seulement si l'appareil sait l'afficher et si la personne n'a pas demandé moins d'animations.
+// Sinon : la même page, avec les mêmes textes et les images actuelles.
+{let gl=null;try{gl=document.createElement('canvas').getContext('webgl2')}catch(e){}
+if(gl&&!matchMedia('(prefers-reduced-motion:reduce)').matches){gl.getExtension('WEBGL_lose_context')?.loseContext();document.documentElement.classList.add('film');if(scrollY<40)document.documentElement.classList.add('intro')}}
+</script>
 </head>
 <body>
-
-
-
+<div id="decor" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
 <div class="stripes"></div>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top">WASS DISTRIB<small>DISTRIBUTEUR D’ALLUM’MOI</small></a>
-    <div class="navr">
-      <button class="snd" type="button" aria-pressed="true" aria-label="Couper les bruitages">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="m17 9 5 6m0-6-5 6"/></svg>
-      </button>
-      <a class="btn btn-j btn-s" href="#pros">Tarifs pros</a>
-    </div>
+<header><div class="wrap nav">
+  <a class="brand" href="#top">WASS DISTRIB<small>DISTRIBUTEUR D’ALLUM’MOI</small></a>
+  <div class="navr">
+    <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Couper les bruitages"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="m17 9 5 6m0-6-5 6"/></svg></button>
+    <a class="snd wa" aria-label="Écrire sur WhatsApp" href="https://wa.me/33669332659?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20ALLUM%E2%80%99MOI"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3.5 20.5 5 16a8.7 8.7 0 1 1 3.2 3.1Z"/><path d="M9 8.2c-.9 3 3.500 7.600 6.700 6.800l.6-1.900-2-1.100-1 .9c-1.100-.4-1.900-1.200-2.300-2.300l.9-1-1-2Z" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn-j btn-s" href="#pros">Tarifs pros</a>
   </div>
-</header>
-
-<main id="top">
-  <section class="hero">
-    <div class="rays" aria-hidden="true"></div>
-    <div class="wrap hero-grid">
-      <div>
-        <p class="ask">T’as du feu ?</p>
-        <div class="band"><h1>ALLUM’MOI<span class="sr"> – le mini briquet USB-C sans gaz qui se branche sur ton téléphone</span></h1></div>
-        <p class="lead">Le mini briquet <b>USB-C</b> de moins de 3 cm qui s’accroche à ton téléphone. Tu le branches, il chauffe. Il s’éteint tout seul.</p>
-        <div class="cta">
-          <a class="btn btn-j" href="#pros">Demander les tarifs pros</a>
-          <a class="btn btn-o" href="https://wa.me/33669332659?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20ALLUM%E2%80%99MOI">Écrire sur WhatsApp</a>
-        </div>
-      </div>
-      <div class="hero-art">
-        <span class="tag t1">Sans gaz</span>
-        <span class="tag t2">Sans flamme</span>
-        <span class="tag t3">Arrêt auto 7 s</span>
-        <div class="float"><img src="images/allummoi-mini-briquet-electrique-usb-c-hero.webp" alt="Mini briquet USB-C ALLUM’MOI coloris or, briquet porte-clés sans gaz avec sa mini dragonne" width="900" height="940" fetchpriority="high"></div>
-      </div>
+</div></header>
+<main>
+  <section class="hero" id="hero"><div class="wrap grid">
+    <div class="txt">
+      <p class="ask">T’as du feu ?</p>
+      <div class="band"><h1>ALLUM’MOI<span class="sr"> – le mini briquet USB-C sans gaz qui se branche sur ton téléphone</span></h1></div>
+      <p class="lead">Le mini briquet <b>USB-C</b> de moins de 3 cm qui s’accroche à ton téléphone. Tu le branches, il chauffe. Il s’éteint tout seul.</p>
+      <div class="cta"><a class="btn btn-j" href="#pros">Demander les tarifs pros</a><a class="btn btn-o" href="https://wa.me/33669332659?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20ALLUM%E2%80%99MOI">Écrire sur WhatsApp</a></div>
     </div>
-    <div class="tri" style="margin-top:40px"><span style="--c:var(--jaune)"></span><span style="--c:var(--violet)"></span><span style="--c:var(--bleu)"></span></div>
-  </section>
-
-  <section class="prob">
-    <div class="wrap">
-      <h2 class="visually"><span class="w" data-r>Perdus,</span><span class="w" data-r style="--d:.15s">volés,</span><span class="w" data-r style="--d:.3s">vidés.</span></h2>
-      <p>Les briquets qui disparaissent au fond des poches, c’est terminé.</p>
-      <p style="margin-top:20px">Finis de chercher ton feu.<br><span class="hook" data-r style="--d:.5s">Accroche-le.</span></p>
+    <div class="art" id="art">
+      <img src="images/allummoi-mini-briquet-electrique-argent.webp" alt="Mini briquet USB-C ALLUM’MOI coloris argent, avec sa mini dragonne" draggable="false">
+      <span class="tag t1">Sans gaz</span><span class="tag t2">Sans flamme</span><span class="tag t3" id="t3">Arrêt auto 7 s</span>
+      <button class="btn btn-j" id="go" type="button">Branche-le.</button>
     </div>
-  </section>
+  </div></section>
+
+  <section class="prob" id="prob"><div class="wrap">
+    <h2><span class="w w1" data-o>Perdus,</span> <span class="w w2" data-o style="--d:.15s">volés,</span> <span class="w w3" data-o style="--d:.3s">vidés.</span></h2>
+    <div class="fin"><p>Les briquets qui disparaissent au fond des poches, c’est terminé.</p><p>Finis de chercher ton feu.</p></div>
+    <span class="hook" data-o style="--d:.5s">Accroche-le.</span>
+  </div></section>
+
+  <section class="val" id="pourquoi"><div class="wrap">
+    <h2 class="kick" data-o>ALLUM’MOI — Le dernier briquet que tu achètes.</h2>
+    <p class="stop" data-o style="--d:.1s">Arrête d’acheter des briquets.</p>
+    <div class="marre"><p data-o><span>Marre de chercher du feu ?</span></p><p data-o style="--d:.12s"><span>Marre de racheter des briquets ?</span></p><p data-o style="--d:.24s"><span>Marre qu’on te pique ton briquet ?</span></p></div>
+    <p class="bab"><span data-o style="--d:.1s">Branche.</span><span data-o style="--d:.3s">Accroche.</span><span data-o style="--d:.5s">Allume.</span></p>
+  </div></section>
 
 
-  <section class="val" id="pourquoi">
-    <div class="wrap">
-      <h2 class="kick" data-r>ALLUM’MOI — Le dernier briquet que tu achètes.</h2>
-      <p class="stop" data-r style="--d:.1s">Arrête d’acheter des briquets.</p>
-      <div class="marre"><p data-r><span>Marre de chercher du feu ?</span></p><p data-r style="--d:.12s"><span>Marre de racheter des briquets ?</span></p><p data-r style="--d:.24s"><span>Marre qu’on te pique ton briquet ?</span></p></div>
-      <p class="bab"><span data-r style="--d:.1s">Branche.</span><span data-r style="--d:.3s">Accroche.</span><span data-r style="--d:.5s">Allume.</span></p>
-    </div>
-  </section>
-
-  <section id="produit">
-    <div class="wrap colors">
-      <div>
-        <h2 data-r>Cinq coloris.<br>Un format miniature.</h2>
-        <p class="sub">Un accessoire USB-C qui vit sur ton téléphone, à ton trousseau de clés ou dans ta voiture.</p>
-        <div class="picker" role="group" aria-label="Choisir un coloris">
-          <button data-c="noir" aria-pressed="true">Noir</button>
-          <button data-c="or" aria-pressed="false" style="--c:var(--jaune)">Or</button>
-          <button data-c="argent" aria-pressed="false" style="--c:#e3e6ea">Argent</button>
-          <button data-c="bleu" aria-pressed="false" style="--c:#3f7fe0">Bleu</button>
-          <button data-c="rouge" aria-pressed="false" style="--c:#e0343f">Rouge</button>
-        </div>
-        <ul class="facts"><li>Moins de 3 cm</li><li>Alimenté par le téléphone</li><li>Système d’attache inclus</li><li>Mini dragonne</li></ul>
+  <section id="produit"><div class="pin"><div class="wrap colors">
+    <div>
+      <h2>Cinq coloris.<br>Un format miniature.</h2>
+      <p class="sub">Un accessoire USB-C qui vit sur ton téléphone, à ton trousseau de clés ou dans ta voiture.</p>
+      <div class="picker" id="picker" role="group" aria-label="Choisir un coloris">
+        <button data-c="noir" aria-pressed="true" style="--c:#3b3a44;--k:#fff">Noir</button>
+        <button data-c="or" aria-pressed="false" style="--c:var(--jaune)">Or</button>
+        <button data-c="argent" aria-pressed="false" style="--c:#e3e6ea">Argent</button>
+        <button data-c="bleu" aria-pressed="false" style="--c:#2f6fd6;--k:#fff">Bleu</button>
+        <button data-c="rouge" aria-pressed="false" style="--c:#d22a36;--k:#fff">Rouge</button>
       </div>
-      <div class="stage">
-        <figure>
-          <img id="pick" src="images/allummoi-mini-briquet-electrique-noir.webp" alt="Mini briquet USB-C ALLUM’MOI coloris noir, avec sa mini dragonne" width="263" height="640" loading="lazy">
-          <figcaption class="ruler" aria-label="Moins de 3 centimètres"><span>&lt; 3 cm</span></figcaption>
-        </figure>
-      </div>
+      <ul class="facts"><li>Moins de 3 cm</li><li>Alimenté par le téléphone</li><li>Système d’attache inclus</li><li>Mini dragonne</li></ul>
+      <a class="saut" id="saut" href="#installation">Installation en 3 étapes<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-7-7 7 7 7-7"/></svg></a>
     </div>
-  </section>
-
-  <section class="install" id="installation">
+    <div class="stage" id="stage"><img id="pick" src="images/allummoi-mini-briquet-electrique-noir.webp" alt="Mini briquet USB-C ALLUM’MOI coloris noir, avec sa mini dragonne" width="263" height="640" loading="lazy"><span class="regle" id="regle"><b>&lt; 3 cm</b></span></div>
+  </div></div></section>
+  <section class="suite install" id="installation"><div class="pin">
     <div class="wrap">
       <h2><span class="b">Installation</span><br>en 3 étapes</h2>
       <p class="sub">La languette fournie se glisse sous la coque. Ton ALLUM’MOI reste avec ton téléphone.</p>
+      <div id="instage" aria-hidden="true"></div>
       <div class="steps">
         <article class="step" data-r style="--c:var(--jaune)">
           <div class="n">1</div>
@@ -461,21 +455,21 @@ footer details p{margin-top:10px;max-width:70ch}
       </div>
       <p class="go" data-r style="--d:.5s">Et c’est parti !</p>
     </div>
-  </section>
+  </div></section>
 
-  <section id="caracteristiques">
+  <section class="suite" id="caracteristiques">
     <div class="wrap">
       <h2 data-r>Pas un briquet de plus.</h2>
       <p class="sub">Pas de gaz à remplir, pas de pierre à changer : il prend son énergie sur la batterie du téléphone.</p>
       <div class="feats">
-        <div class="feat" data-r style="--d:0.00s"><span class="ic" style="--c:var(--jaune)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round"><rect x="11" y="9" width="12" height="20" rx="3"/><path d="M14 5h6M6 30 28 4"/></svg></span><strong>Sans gaz</strong></div>
-        <div class="feat" data-r style="--d:0.08s"><span class="ic" style="--c:var(--violet)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4c5 7 8 10 8 16a8 8 0 0 1-16 0c0-6 3-9 8-16Z"/><path d="M6 30 28 4"/></svg></span><strong>Sans flamme</strong></div>
-        <div class="feat" data-r style="--d:0.16s"><span class="ic" style="--c:var(--bleu)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round"><rect x="5" y="12" width="24" height="10" rx="5"/><path d="M11 17h12"/></svg></span><strong>Alimentation USB-C</strong></div>
-        <div class="feat" data-r style="--d:0.24s"><span class="ic" style="--c:var(--jaune)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round"><rect x="5" y="11" width="21" height="12" rx="3"/><path d="M29 15v4M6 30 28 4"/></svg></span><strong>Sans recharge indépendante</strong></div>
-        <div class="feat" data-r style="--d:0.32s"><span class="ic" style="--c:var(--violet)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round"><circle cx="17" cy="19" r="11"/><path d="M14 4h6"/><text x="17" y="24" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="12" fill="#0e0d14" stroke="none">7s</text></svg></span><strong>Arrêt automatique 7 secondes</strong></div>
-        <div class="feat" data-r style="--d:0.40s"><span class="ic" style="--c:var(--bleu)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><path d="m16 16 12 12m-5-5 3-3m-6 0 3-3"/></svg></span><strong>Système d’attache</strong></div>
-        <div class="feat" data-r style="--d:0.48s"><span class="ic" style="--c:var(--jaune)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="4" width="14" height="26" rx="3"/><path d="M15 25h4"/></svg></span><strong>Toujours à portée de main</strong></div>
-        <div class="feat" data-r style="--d:0.56s"><span class="ic" style="--c:var(--violet)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 13a11 11 0 0 0-19-4l-2 2M7 21a11 11 0 0 0 19 4l2-2"/><path d="M6 5v6h6M28 29v-6h-6"/></svg></span><strong>Réutilisable</strong></div>
+        <div class="feat"><span class="ic" style="--c:var(--jaune)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round"><rect x="11" y="9" width="12" height="20" rx="3"/><path d="M14 5h6"/><path class="bar" pathLength="1" d="M6 30 28 4"/></svg></span><strong>Sans gaz</strong></div>
+        <div class="feat"><span class="ic" style="--c:var(--violet)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4c5 7 8 10 8 16a8 8 0 0 1-16 0c0-6 3-9 8-16Z"/><path class="bar" pathLength="1" d="M6 30 28 4"/></svg></span><strong>Sans flamme</strong></div>
+        <div class="feat"><span class="ic" style="--c:var(--bleu)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round"><g class="usb"><rect x="5" y="12" width="24" height="10" rx="5"/><path d="M11 17h12"/></g></svg></span><strong>Alimentation USB-C</strong></div>
+        <div class="feat"><span class="ic" style="--c:var(--jaune)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round"><rect x="5" y="11" width="21" height="12" rx="3"/><path d="M29 15v4"/><path class="bar" pathLength="1" d="M6 30 28 4"/></svg></span><strong>Sans recharge indépendante</strong></div>
+        <div class="feat"><span class="ic" style="--c:var(--violet)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round"><circle class="chrono" pathLength="1" cx="17" cy="19" r="11"/><path d="M14 4h6"/><text x="17" y="24" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="12" fill="#0e0d14" stroke="none">7s</text></svg></span><strong>Arrêt automatique 7 secondes</strong></div>
+        <div class="feat"><span class="ic" style="--c:var(--bleu)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round"><g class="cle"><circle cx="12" cy="12" r="6"/><path d="m16 16 12 12m-5-5 3-3m-6 0 3-3"/></g></svg></span><strong>Système d’attache</strong></div>
+        <div class="feat"><span class="ic" style="--c:var(--jaune)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g class="tel"><rect x="10" y="4" width="14" height="26" rx="3"/><path d="M15 25h4"/></g></svg></span><strong>Toujours à portée de main</strong></div>
+        <div class="feat"><span class="ic" style="--c:var(--violet)"><svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g class="refait"><path d="M27 13a11 11 0 0 0-19-4l-2 2M7 21a11 11 0 0 0 19 4l2-2"/><path d="M6 5v6h6M28 29v-6h-6"/></g></svg></span><strong>Réutilisable</strong></div>
       </div>
       <div class="safety" data-r>
         <p><b>Branché = allumé.</b> Il chauffe dès que tu le branches et s’éteint tout seul après 7 secondes, pour ta sécurité. Encore du feu ? Rebranche-le.</p>
@@ -484,7 +478,7 @@ footer details p{margin-top:10px;max-width:70ch}
     </div>
   </section>
 
-  <section class="proof">
+  <section class="suite proof">
     <div class="wrap">
       <p class="pre">Déjà commercialisé auprès de</p>
       <p class="big" data-count="53">53</p>
@@ -493,8 +487,7 @@ footer details p{margin-top:10px;max-width:70ch}
     <div class="band" data-r><p>Place au développement national.</p></div>
   </section>
 
-
-  <section class="part" id="particuliers">
+  <section class="suite part" id="particuliers">
     <div class="wrap">
       <div class="pbox" data-r>
         <h2>TU VEUX TON ALLUM’MOI ?</h2>
@@ -512,36 +505,14 @@ footer details p{margin-top:10px;max-width:70ch}
   <section id="pros">
     <div class="wrap pro">
       <div style="text-align:center">
-        <div class="boxart" data-r><svg viewBox="0 0 520 700" role="img" aria-label="Boîte présentoir ALLUM’MOI de 20 mini briquets">
-            <defs>
-              <pattern id="sy" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="22" height="22" fill="#0e0d14"/><rect width="11" height="22" fill="#fadc4a"/></pattern>
-              <pattern id="sv" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="22" height="22" fill="#0e0d14"/><rect width="11" height="22" fill="#9b7bf0"/></pattern>
-              <pattern id="sb" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="22" height="22" fill="#0e0d14"/><rect width="11" height="22" fill="#67c3ee"/></pattern>
-            </defs>
-            <path d="M40 330V180C40 90 120 40 220 40h40c100 0 180 50 180 140v150Z" fill="#1c1b24" stroke="#33313f" stroke-width="5"/>
-            <text x="240" y="150" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="20" fill="#fff">WASS DISTRIB</text>
-            <text x="240" y="192" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="22" fill="#fff">T’AS DU FEU ?</text>
-            <text x="240" y="250" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="58" fill="#fadc4a">ALLUM’MOI</text>
-            <text x="240" y="282" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="17" fill="#67c3ee" letter-spacing="2">MINI BRIQUET USB-C</text>
-            <rect x="44" y="300" width="132" height="80" fill="url(#sy)"/><rect x="176" y="300" width="132" height="80" fill="url(#sv)"/><rect x="308" y="300" width="128" height="80" fill="url(#sb)"/>
-            <g fill="#fadc4a" stroke="#0e0d14" stroke-width="3">
-              <rect x="56" y="352" width="44" height="40" rx="5"/><rect x="104" y="358" width="44" height="34" rx="5"/><rect x="152" y="348" width="44" height="44" rx="5"/><rect x="200" y="356" width="44" height="36" rx="5"/><rect x="248" y="350" width="44" height="42" rx="5"/><rect x="296" y="358" width="44" height="34" rx="5"/><rect x="344" y="350" width="44" height="42" rx="5"/><rect x="392" y="356" width="40" height="36" rx="5"/>
-            </g>
-            <g fill="#0e0d14"><circle cx="78" cy="368" r="5"/><circle cx="126" cy="372" r="5"/><circle cx="174" cy="366" r="5"/><circle cx="222" cy="372" r="5"/><circle cx="270" cy="366" r="5"/><circle cx="318" cy="372" r="5"/><circle cx="366" cy="366" r="5"/><circle cx="412" cy="372" r="5"/></g>
-            <rect x="24" y="392" width="432" height="300" rx="16" fill="#1c1b24" stroke="#33313f" stroke-width="5"/>
-            <text x="240" y="500" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="27" fill="#9b7bf0">Finis de chercher ton feu,</text>
-            <text x="240" y="540" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="27" fill="#fadc4a">accroche-le.</text>
-            <rect x="56" y="610" width="110" height="36" rx="18" fill="#fadc4a"/><rect x="185" y="610" width="110" height="36" rx="18" fill="#9b7bf0"/><rect x="314" y="610" width="110" height="36" rx="18" fill="#67c3ee"/>
-            <circle cx="440" cy="80" r="68" fill="#fadc4a" stroke="#0e0d14" stroke-width="5"/>
-            <text x="440" y="100" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="54" fill="#0e0d14">x20</text>
-          </svg></div>
+        <button class="boite" id="boite" type="button" aria-label="Boîte présentoir ALLUM’MOI de 20 mini briquets"><img class="fond" src="images/boite-fond.webp" alt="" width="640" height="919"><img class="sac" src="images/sachet-allummoi.webp" alt="" style="--n:0;--t:0.000;--c:0"><img class="sac" src="images/sachet-allummoi.webp" alt="" style="--n:1;--t:0.000;--c:1"><img class="sac" src="images/sachet-allummoi.webp" alt="" style="--n:2;--t:0.111;--c:0"><img class="sac" src="images/sachet-allummoi.webp" alt="" style="--n:3;--t:0.111;--c:1"><img class="sac" src="images/sachet-allummoi.webp" alt="" style="--n:4;--t:0.222;--c:0"><img class="sac" src="images/sachet-allummoi.webp" alt="" style="--n:5;--t:0.222;--c:1"><img class="sac" src="images/sachet-allummoi.webp" alt="" style="--n:6;--t:0.333;--c:0"><img class="sac" src="images/sachet-allummoi.webp" alt="" style="--n:7;--t:0.333;--c:1"><img class="sac" src="images/sachet-allummoi.webp" alt="" style="--n:8;--t:0.444;--c:0"><img class="sac" src="images/sachet-allummoi.webp" alt="" style="--n:9;--t:0.444;--c:1"><img class="sac" src="images/sachet-allummoi.webp" alt="" style="--n:10;--t:0.556;--c:0"><img class="sac" src="images/sachet-allummoi.webp" alt="" style="--n:11;--t:0.556;--c:1"><img class="sac" src="images/sachet-allummoi.webp" alt="" style="--n:12;--t:0.667;--c:0"><img class="sac" src="images/sachet-allummoi.webp" alt="" style="--n:13;--t:0.667;--c:1"><img class="sac dev" src="images/sachet-allummoi.webp" alt="" style="--n:14;--t:0.778;--c:0"><img class="sac dev" src="images/sachet-allummoi.webp" alt="" style="--n:15;--t:0.778;--c:1"><img class="sac dev" src="images/sachet-allummoi.webp" alt="" style="--n:16;--t:0.889;--c:0"><img class="sac dev" src="images/sachet-allummoi.webp" alt="" style="--n:17;--t:0.889;--c:1"><img class="sac dev" src="images/sachet-allummoi.webp" alt="" style="--n:18;--t:1.000;--c:0"><img class="sac dev" src="images/sachet-allummoi.webp" alt="" style="--n:19;--t:1.000;--c:1"><img class="avant" src="images/boite-avant.webp" alt=""><b class="x20" aria-hidden="true">x20</b></button>
         <span class="unit">1 boîte = 20 unités</span>
       </div>
       <div>
-        <h2 data-r>Offre grossistes</h2>
+        <h2>Offre grossistes</h2>
         <p class="sub">Vous distribuez auprès de bureaux de tabac ? Référencez ALLUM’MOI.</p>
         <p class="deg">Tarifs dégressifs selon les volumes commandés.</p>
-        <form data-r class="pform" name="tarifs-pro" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <form class="pform" name="tarifs-pro" method="POST" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="tarifs-pro">
           <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
           <h3>Recevoir la grille tarifaire</h3>
@@ -570,7 +541,7 @@ footer details p{margin-top:10px;max-width:70ch}
     </div>
   </section>
 
-  <section class="contact" id="contact">
+  <section class="suite contact" id="contact">
     <div class="wrap">
       <h2 data-r>Grossistes &amp; distributeurs</h2>
       <p class="sub" style="margin-inline:auto">Contactez-nous pour développer notre partenariat.</p>
@@ -583,16 +554,17 @@ footer details p{margin-top:10px;max-width:70ch}
     </div>
   </section>
 
-  <section class="faq" id="faq">
+  <section class="suite faq" id="faq">
     <div class="wrap">
       <h2 data-r>Questions fréquentes</h2>
       <p class="sub">Tout savoir sur le mini briquet USB-C ALLUM’MOI.</p>
-      <div class="fgrp"><details><summary>Faut-il le recharger ?</summary><p>Non. ALLUM’MOI ne possède aucune batterie intégrée. Il utilise directement l’énergie de ton téléphone.</p></details><details><summary>Est-il compatible avec mon téléphone ?</summary><p>Il est compatible avec les smartphones équipés d’un port USB-C capable d’alimenter un accessoire externe.</p></details><details><summary>Où acheter ALLUM’MOI ?</summary><p>Auprès des buralistes partenaires de la marque.</p></details><details><summary>Comment devenir revendeur ALLUM’MOI ?</summary><p>Remplis le formulaire « Recevoir la grille tarifaire » ou écris-nous sur WhatsApp. Après vérification de ton SIRET, nous t’envoyons nos conditions.</p></details></div>
+      <div class="fgrp"><details><summary>Faut-il le recharger ?</summary><p>Non. ALLUM’MOI ne possède aucune batterie intégrée. Il utilise directement l’énergie de ton téléphone.</p></details><details><summary>Est-il compatible avec mon téléphone ?</summary><p>ALLUM’MOI fonctionne avec les smartphones USB-C compatibles avec l’alimentation d’accessoires externes, notamment :</p><ul><li><strong>Apple</strong> : iPhone 15 et suivants</li><li><strong>Samsung</strong> : Galaxy S, A et Z</li><li><strong>Xiaomi</strong> : Xiaomi, Redmi, POCO</li><li><strong>Google</strong> : Pixel</li><li><strong>Huawei / Honor</strong></li><li><strong>Oppo / OnePlus / Realme</strong></li><li><strong>Motorola</strong></li></ul><p>Depuis le 28 décembre 2024, l’USB-C est obligatoire sur les nouveaux smartphones commercialisés dans l’Union européenne.</p><p>La compatibilité peut varier selon le modèle.</p></details><details><summary>Où acheter ALLUM’MOI ?</summary><p>Auprès des buralistes partenaires de la marque.</p></details><details><summary>Comment devenir revendeur ALLUM’MOI ?</summary><p>Remplis le formulaire « Recevoir la grille tarifaire » ou écris-nous sur WhatsApp. Après vérification de ton SIRET, nous t’envoyons nos conditions.</p></details></div>
       <p style="text-align:center;margin-top:8px"><a class="btn btn-j" href="faq.html">Voir toutes les questions</a></p>
     </div>
   </section>
-</main>
 
+  <div class="finrub" aria-hidden="true"><i style="--c:var(--jaune)"></i><i style="--c:var(--violet)"></i><i style="--c:var(--bleu)"></i></div>
+</main>
 
 <div class="comptoir" id="comptoir" role="dialog" aria-modal="true" aria-label="Écran à montrer au buraliste">
   <button class="x" type="button" id="closeC" aria-label="Fermer">×</button>
@@ -604,10 +576,9 @@ footer details p{margin-top:10px;max-width:70ch}
     <a class="big" href="tel:+33669332659">+33 6 69 33 26 59</a>
     <a class="big" href="mailto:contact@wassdistrib.fr">contact@wassdistrib.fr</a>
     <a class="btn btn-j" href="https://wa.me/33669332659?text=Bonjour%2C%20je%20suis%20buraliste%20et%20mes%20clients%20me%20demandent%20ALLUM%E2%80%99MOI.">Écrire sur WhatsApp</a>
-    <div class="qr" id="qr" aria-label="QR code vers la page contact WASS DISTRIB"></div>
+    <div class="qr" id="qr" aria-label="QR code vers la page contact WASS DISTRIB"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 116"  preserveAspectRatio="xMinYMin meet"><rect width="100%" height="100%" fill="white" cx="0" cy="0"/><path d="M0,0l4,0 0,4 -4,0 0,-4z M4,0l4,0 0,4 -4,0 0,-4z M8,0l4,0 0,4 -4,0 0,-4z M12,0l4,0 0,4 -4,0 0,-4z M16,0l4,0 0,4 -4,0 0,-4z M20,0l4,0 0,4 -4,0 0,-4z M24,0l4,0 0,4 -4,0 0,-4z M32,0l4,0 0,4 -4,0 0,-4z M36,0l4,0 0,4 -4,0 0,-4z M44,0l4,0 0,4 -4,0 0,-4z M48,0l4,0 0,4 -4,0 0,-4z M52,0l4,0 0,4 -4,0 0,-4z M56,0l4,0 0,4 -4,0 0,-4z M60,0l4,0 0,4 -4,0 0,-4z M68,0l4,0 0,4 -4,0 0,-4z M72,0l4,0 0,4 -4,0 0,-4z M76,0l4,0 0,4 -4,0 0,-4z M88,0l4,0 0,4 -4,0 0,-4z M92,0l4,0 0,4 -4,0 0,-4z M96,0l4,0 0,4 -4,0 0,-4z M100,0l4,0 0,4 -4,0 0,-4z M104,0l4,0 0,4 -4,0 0,-4z M108,0l4,0 0,4 -4,0 0,-4z M112,0l4,0 0,4 -4,0 0,-4z M0,4l4,0 0,4 -4,0 0,-4z M24,4l4,0 0,4 -4,0 0,-4z M32,4l4,0 0,4 -4,0 0,-4z M40,4l4,0 0,4 -4,0 0,-4z M44,4l4,0 0,4 -4,0 0,-4z M52,4l4,0 0,4 -4,0 0,-4z M64,4l4,0 0,4 -4,0 0,-4z M72,4l4,0 0,4 -4,0 0,-4z M80,4l4,0 0,4 -4,0 0,-4z M88,4l4,0 0,4 -4,0 0,-4z M112,4l4,0 0,4 -4,0 0,-4z M0,8l4,0 0,4 -4,0 0,-4z M8,8l4,0 0,4 -4,0 0,-4z M12,8l4,0 0,4 -4,0 0,-4z M16,8l4,0 0,4 -4,0 0,-4z M24,8l4,0 0,4 -4,0 0,-4z M36,8l4,0 0,4 -4,0 0,-4z M40,8l4,0 0,4 -4,0 0,-4z M44,8l4,0 0,4 -4,0 0,-4z M48,8l4,0 0,4 -4,0 0,-4z M64,8l4,0 0,4 -4,0 0,-4z M72,8l4,0 0,4 -4,0 0,-4z M88,8l4,0 0,4 -4,0 0,-4z M96,8l4,0 0,4 -4,0 0,-4z M100,8l4,0 0,4 -4,0 0,-4z M104,8l4,0 0,4 -4,0 0,-4z M112,8l4,0 0,4 -4,0 0,-4z M0,12l4,0 0,4 -4,0 0,-4z M8,12l4,0 0,4 -4,0 0,-4z M12,12l4,0 0,4 -4,0 0,-4z M16,12l4,0 0,4 -4,0 0,-4z M24,12l4,0 0,4 -4,0 0,-4z M32,12l4,0 0,4 -4,0 0,-4z M40,12l4,0 0,4 -4,0 0,-4z M56,12l4,0 0,4 -4,0 0,-4z M60,12l4,0 0,4 -4,0 0,-4z M68,12l4,0 0,4 -4,0 0,-4z M80,12l4,0 0,4 -4,0 0,-4z M88,12l4,0 0,4 -4,0 0,-4z M96,12l4,0 0,4 -4,0 0,-4z M100,12l4,0 0,4 -4,0 0,-4z M104,12l4,0 0,4 -4,0 0,-4z M112,12l4,0 0,4 -4,0 0,-4z M0,16l4,0 0,4 -4,0 0,-4z M8,16l4,0 0,4 -4,0 0,-4z M12,16l4,0 0,4 -4,0 0,-4z M16,16l4,0 0,4 -4,0 0,-4z M24,16l4,0 0,4 -4,0 0,-4z M40,16l4,0 0,4 -4,0 0,-4z M56,16l4,0 0,4 -4,0 0,-4z M64,16l4,0 0,4 -4,0 0,-4z M68,16l4,0 0,4 -4,0 0,-4z M76,16l4,0 0,4 -4,0 0,-4z M88,16l4,0 0,4 -4,0 0,-4z M96,16l4,0 0,4 -4,0 0,-4z M100,16l4,0 0,4 -4,0 0,-4z M104,16l4,0 0,4 -4,0 0,-4z M112,16l4,0 0,4 -4,0 0,-4z M0,20l4,0 0,4 -4,0 0,-4z M24,20l4,0 0,4 -4,0 0,-4z M40,20l4,0 0,4 -4,0 0,-4z M48,20l4,0 0,4 -4,0 0,-4z M52,20l4,0 0,4 -4,0 0,-4z M60,20l4,0 0,4 -4,0 0,-4z M64,20l4,0 0,4 -4,0 0,-4z M68,20l4,0 0,4 -4,0 0,-4z M76,20l4,0 0,4 -4,0 0,-4z M88,20l4,0 0,4 -4,0 0,-4z M112,20l4,0 0,4 -4,0 0,-4z M0,24l4,0 0,4 -4,0 0,-4z M4,24l4,0 0,4 -4,0 0,-4z M8,24l4,0 0,4 -4,0 0,-4z M12,24l4,0 0,4 -4,0 0,-4z M16,24l4,0 0,4 -4,0 0,-4z M20,24l4,0 0,4 -4,0 0,-4z M24,24l4,0 0,4 -4,0 0,-4z M32,24l4,0 0,4 -4,0 0,-4z M40,24l4,0 0,4 -4,0 0,-4z M48,24l4,0 0,4 -4,0 0,-4z M56,24l4,0 0,4 -4,0 0,-4z M64,24l4,0 0,4 -4,0 0,-4z M72,24l4,0 0,4 -4,0 0,-4z M80,24l4,0 0,4 -4,0 0,-4z M88,24l4,0 0,4 -4,0 0,-4z M92,24l4,0 0,4 -4,0 0,-4z M96,24l4,0 0,4 -4,0 0,-4z M100,24l4,0 0,4 -4,0 0,-4z M104,24l4,0 0,4 -4,0 0,-4z M108,24l4,0 0,4 -4,0 0,-4z M112,24l4,0 0,4 -4,0 0,-4z M32,28l4,0 0,4 -4,0 0,-4z M36,28l4,0 0,4 -4,0 0,-4z M40,28l4,0 0,4 -4,0 0,-4z M60,28l4,0 0,4 -4,0 0,-4z M64,28l4,0 0,4 -4,0 0,-4z M68,28l4,0 0,4 -4,0 0,-4z M72,28l4,0 0,4 -4,0 0,-4z M76,28l4,0 0,4 -4,0 0,-4z M0,32l4,0 0,4 -4,0 0,-4z M8,32l4,0 0,4 -4,0 0,-4z M12,32l4,0 0,4 -4,0 0,-4z M20,32l4,0 0,4 -4,0 0,-4z M24,32l4,0 0,4 -4,0 0,-4z M28,32l4,0 0,4 -4,0 0,-4z M36,32l4,0 0,4 -4,0 0,-4z M40,32l4,0 0,4 -4,0 0,-4z M44,32l4,0 0,4 -4,0 0,-4z M52,32l4,0 0,4 -4,0 0,-4z M60,32l4,0 0,4 -4,0 0,-4z M68,32l4,0 0,4 -4,0 0,-4z M72,32l4,0 0,4 -4,0 0,-4z M76,32l4,0 0,4 -4,0 0,-4z M88,32l4,0 0,4 -4,0 0,-4z M100,32l4,0 0,4 -4,0 0,-4z M108,32l4,0 0,4 -4,0 0,-4z M112,32l4,0 0,4 -4,0 0,-4z M16,36l4,0 0,4 -4,0 0,-4z M20,36l4,0 0,4 -4,0 0,-4z M52,36l4,0 0,4 -4,0 0,-4z M56,36l4,0 0,4 -4,0 0,-4z M60,36l4,0 0,4 -4,0 0,-4z M68,36l4,0 0,4 -4,0 0,-4z M72,36l4,0 0,4 -4,0 0,-4z M76,36l4,0 0,4 -4,0 0,-4z M80,36l4,0 0,4 -4,0 0,-4z M84,36l4,0 0,4 -4,0 0,-4z M88,36l4,0 0,4 -4,0 0,-4z M92,36l4,0 0,4 -4,0 0,-4z M96,36l4,0 0,4 -4,0 0,-4z M112,36l4,0 0,4 -4,0 0,-4z M12,40l4,0 0,4 -4,0 0,-4z M20,40l4,0 0,4 -4,0 0,-4z M24,40l4,0 0,4 -4,0 0,-4z M40,40l4,0 0,4 -4,0 0,-4z M44,40l4,0 0,4 -4,0 0,-4z M52,40l4,0 0,4 -4,0 0,-4z M64,40l4,0 0,4 -4,0 0,-4z M72,40l4,0 0,4 -4,0 0,-4z M80,40l4,0 0,4 -4,0 0,-4z M84,40l4,0 0,4 -4,0 0,-4z M96,40l4,0 0,4 -4,0 0,-4z M104,40l4,0 0,4 -4,0 0,-4z M108,40l4,0 0,4 -4,0 0,-4z M0,44l4,0 0,4 -4,0 0,-4z M4,44l4,0 0,4 -4,0 0,-4z M8,44l4,0 0,4 -4,0 0,-4z M16,44l4,0 0,4 -4,0 0,-4z M28,44l4,0 0,4 -4,0 0,-4z M32,44l4,0 0,4 -4,0 0,-4z M40,44l4,0 0,4 -4,0 0,-4z M64,44l4,0 0,4 -4,0 0,-4z M72,44l4,0 0,4 -4,0 0,-4z M80,44l4,0 0,4 -4,0 0,-4z M88,44l4,0 0,4 -4,0 0,-4z M112,44l4,0 0,4 -4,0 0,-4z M0,48l4,0 0,4 -4,0 0,-4z M8,48l4,0 0,4 -4,0 0,-4z M12,48l4,0 0,4 -4,0 0,-4z M16,48l4,0 0,4 -4,0 0,-4z M24,48l4,0 0,4 -4,0 0,-4z M32,48l4,0 0,4 -4,0 0,-4z M40,48l4,0 0,4 -4,0 0,-4z M48,48l4,0 0,4 -4,0 0,-4z M56,48l4,0 0,4 -4,0 0,-4z M60,48l4,0 0,4 -4,0 0,-4z M68,48l4,0 0,4 -4,0 0,-4z M76,48l4,0 0,4 -4,0 0,-4z M92,48l4,0 0,4 -4,0 0,-4z M100,48l4,0 0,4 -4,0 0,-4z M104,48l4,0 0,4 -4,0 0,-4z M4,52l4,0 0,4 -4,0 0,-4z M20,52l4,0 0,4 -4,0 0,-4z M28,52l4,0 0,4 -4,0 0,-4z M32,52l4,0 0,4 -4,0 0,-4z M36,52l4,0 0,4 -4,0 0,-4z M44,52l4,0 0,4 -4,0 0,-4z M48,52l4,0 0,4 -4,0 0,-4z M56,52l4,0 0,4 -4,0 0,-4z M64,52l4,0 0,4 -4,0 0,-4z M76,52l4,0 0,4 -4,0 0,-4z M80,52l4,0 0,4 -4,0 0,-4z M88,52l4,0 0,4 -4,0 0,-4z M104,52l4,0 0,4 -4,0 0,-4z M108,52l4,0 0,4 -4,0 0,-4z M112,52l4,0 0,4 -4,0 0,-4z M4,56l4,0 0,4 -4,0 0,-4z M8,56l4,0 0,4 -4,0 0,-4z M12,56l4,0 0,4 -4,0 0,-4z M16,56l4,0 0,4 -4,0 0,-4z M20,56l4,0 0,4 -4,0 0,-4z M24,56l4,0 0,4 -4,0 0,-4z M32,56l4,0 0,4 -4,0 0,-4z M36,56l4,0 0,4 -4,0 0,-4z M52,56l4,0 0,4 -4,0 0,-4z M60,56l4,0 0,4 -4,0 0,-4z M64,56l4,0 0,4 -4,0 0,-4z M68,56l4,0 0,4 -4,0 0,-4z M72,56l4,0 0,4 -4,0 0,-4z M76,56l4,0 0,4 -4,0 0,-4z M92,56l4,0 0,4 -4,0 0,-4z M96,56l4,0 0,4 -4,0 0,-4z M104,56l4,0 0,4 -4,0 0,-4z M108,56l4,0 0,4 -4,0 0,-4z M112,56l4,0 0,4 -4,0 0,-4z M0,60l4,0 0,4 -4,0 0,-4z M4,60l4,0 0,4 -4,0 0,-4z M16,60l4,0 0,4 -4,0 0,-4z M32,60l4,0 0,4 -4,0 0,-4z M40,60l4,0 0,4 -4,0 0,-4z M44,60l4,0 0,4 -4,0 0,-4z M48,60l4,0 0,4 -4,0 0,-4z M56,60l4,0 0,4 -4,0 0,-4z M64,60l4,0 0,4 -4,0 0,-4z M72,60l4,0 0,4 -4,0 0,-4z M76,60l4,0 0,4 -4,0 0,-4z M96,60l4,0 0,4 -4,0 0,-4z M108,60l4,0 0,4 -4,0 0,-4z M8,64l4,0 0,4 -4,0 0,-4z M16,64l4,0 0,4 -4,0 0,-4z M24,64l4,0 0,4 -4,0 0,-4z M36,64l4,0 0,4 -4,0 0,-4z M40,64l4,0 0,4 -4,0 0,-4z M44,64l4,0 0,4 -4,0 0,-4z M48,64l4,0 0,4 -4,0 0,-4z M56,64l4,0 0,4 -4,0 0,-4z M60,64l4,0 0,4 -4,0 0,-4z M64,64l4,0 0,4 -4,0 0,-4z M72,64l4,0 0,4 -4,0 0,-4z M80,64l4,0 0,4 -4,0 0,-4z M84,64l4,0 0,4 -4,0 0,-4z M96,64l4,0 0,4 -4,0 0,-4z M100,64l4,0 0,4 -4,0 0,-4z M108,64l4,0 0,4 -4,0 0,-4z M8,68l4,0 0,4 -4,0 0,-4z M20,68l4,0 0,4 -4,0 0,-4z M32,68l4,0 0,4 -4,0 0,-4z M36,68l4,0 0,4 -4,0 0,-4z M40,68l4,0 0,4 -4,0 0,-4z M48,68l4,0 0,4 -4,0 0,-4z M56,68l4,0 0,4 -4,0 0,-4z M64,68l4,0 0,4 -4,0 0,-4z M72,68l4,0 0,4 -4,0 0,-4z M80,68l4,0 0,4 -4,0 0,-4z M84,68l4,0 0,4 -4,0 0,-4z M92,68l4,0 0,4 -4,0 0,-4z M100,68l4,0 0,4 -4,0 0,-4z M104,68l4,0 0,4 -4,0 0,-4z M108,68l4,0 0,4 -4,0 0,-4z M0,72l4,0 0,4 -4,0 0,-4z M8,72l4,0 0,4 -4,0 0,-4z M16,72l4,0 0,4 -4,0 0,-4z M24,72l4,0 0,4 -4,0 0,-4z M28,72l4,0 0,4 -4,0 0,-4z M32,72l4,0 0,4 -4,0 0,-4z M44,72l4,0 0,4 -4,0 0,-4z M52,72l4,0 0,4 -4,0 0,-4z M56,72l4,0 0,4 -4,0 0,-4z M60,72l4,0 0,4 -4,0 0,-4z M64,72l4,0 0,4 -4,0 0,-4z M80,72l4,0 0,4 -4,0 0,-4z M84,72l4,0 0,4 -4,0 0,-4z M92,72l4,0 0,4 -4,0 0,-4z M96,72l4,0 0,4 -4,0 0,-4z M104,72l4,0 0,4 -4,0 0,-4z M8,76l4,0 0,4 -4,0 0,-4z M12,76l4,0 0,4 -4,0 0,-4z M16,76l4,0 0,4 -4,0 0,-4z M28,76l4,0 0,4 -4,0 0,-4z M32,76l4,0 0,4 -4,0 0,-4z M52,76l4,0 0,4 -4,0 0,-4z M56,76l4,0 0,4 -4,0 0,-4z M68,76l4,0 0,4 -4,0 0,-4z M80,76l4,0 0,4 -4,0 0,-4z M84,76l4,0 0,4 -4,0 0,-4z M88,76l4,0 0,4 -4,0 0,-4z M92,76l4,0 0,4 -4,0 0,-4z M104,76l4,0 0,4 -4,0 0,-4z M4,80l4,0 0,4 -4,0 0,-4z M20,80l4,0 0,4 -4,0 0,-4z M24,80l4,0 0,4 -4,0 0,-4z M44,80l4,0 0,4 -4,0 0,-4z M52,80l4,0 0,4 -4,0 0,-4z M56,80l4,0 0,4 -4,0 0,-4z M64,80l4,0 0,4 -4,0 0,-4z M68,80l4,0 0,4 -4,0 0,-4z M72,80l4,0 0,4 -4,0 0,-4z M80,80l4,0 0,4 -4,0 0,-4z M84,80l4,0 0,4 -4,0 0,-4z M88,80l4,0 0,4 -4,0 0,-4z M92,80l4,0 0,4 -4,0 0,-4z M96,80l4,0 0,4 -4,0 0,-4z M100,80l4,0 0,4 -4,0 0,-4z M104,80l4,0 0,4 -4,0 0,-4z M32,84l4,0 0,4 -4,0 0,-4z M36,84l4,0 0,4 -4,0 0,-4z M40,84l4,0 0,4 -4,0 0,-4z M48,84l4,0 0,4 -4,0 0,-4z M60,84l4,0 0,4 -4,0 0,-4z M64,84l4,0 0,4 -4,0 0,-4z M72,84l4,0 0,4 -4,0 0,-4z M80,84l4,0 0,4 -4,0 0,-4z M96,84l4,0 0,4 -4,0 0,-4z M100,84l4,0 0,4 -4,0 0,-4z M104,84l4,0 0,4 -4,0 0,-4z M108,84l4,0 0,4 -4,0 0,-4z M112,84l4,0 0,4 -4,0 0,-4z M0,88l4,0 0,4 -4,0 0,-4z M4,88l4,0 0,4 -4,0 0,-4z M8,88l4,0 0,4 -4,0 0,-4z M12,88l4,0 0,4 -4,0 0,-4z M16,88l4,0 0,4 -4,0 0,-4z M20,88l4,0 0,4 -4,0 0,-4z M24,88l4,0 0,4 -4,0 0,-4z M32,88l4,0 0,4 -4,0 0,-4z M36,88l4,0 0,4 -4,0 0,-4z M56,88l4,0 0,4 -4,0 0,-4z M60,88l4,0 0,4 -4,0 0,-4z M68,88l4,0 0,4 -4,0 0,-4z M76,88l4,0 0,4 -4,0 0,-4z M80,88l4,0 0,4 -4,0 0,-4z M88,88l4,0 0,4 -4,0 0,-4z M96,88l4,0 0,4 -4,0 0,-4z M100,88l4,0 0,4 -4,0 0,-4z M108,88l4,0 0,4 -4,0 0,-4z M0,92l4,0 0,4 -4,0 0,-4z M24,92l4,0 0,4 -4,0 0,-4z M32,92l4,0 0,4 -4,0 0,-4z M40,92l4,0 0,4 -4,0 0,-4z M44,92l4,0 0,4 -4,0 0,-4z M52,92l4,0 0,4 -4,0 0,-4z M56,92l4,0 0,4 -4,0 0,-4z M60,92l4,0 0,4 -4,0 0,-4z M72,92l4,0 0,4 -4,0 0,-4z M80,92l4,0 0,4 -4,0 0,-4z M96,92l4,0 0,4 -4,0 0,-4z M100,92l4,0 0,4 -4,0 0,-4z M0,96l4,0 0,4 -4,0 0,-4z M8,96l4,0 0,4 -4,0 0,-4z M12,96l4,0 0,4 -4,0 0,-4z M16,96l4,0 0,4 -4,0 0,-4z M24,96l4,0 0,4 -4,0 0,-4z M40,96l4,0 0,4 -4,0 0,-4z M48,96l4,0 0,4 -4,0 0,-4z M68,96l4,0 0,4 -4,0 0,-4z M80,96l4,0 0,4 -4,0 0,-4z M84,96l4,0 0,4 -4,0 0,-4z M88,96l4,0 0,4 -4,0 0,-4z M92,96l4,0 0,4 -4,0 0,-4z M96,96l4,0 0,4 -4,0 0,-4z M104,96l4,0 0,4 -4,0 0,-4z M112,96l4,0 0,4 -4,0 0,-4z M0,100l4,0 0,4 -4,0 0,-4z M8,100l4,0 0,4 -4,0 0,-4z M12,100l4,0 0,4 -4,0 0,-4z M16,100l4,0 0,4 -4,0 0,-4z M24,100l4,0 0,4 -4,0 0,-4z M32,100l4,0 0,4 -4,0 0,-4z M36,100l4,0 0,4 -4,0 0,-4z M48,100l4,0 0,4 -4,0 0,-4z M52,100l4,0 0,4 -4,0 0,-4z M68,100l4,0 0,4 -4,0 0,-4z M84,100l4,0 0,4 -4,0 0,-4z M92,100l4,0 0,4 -4,0 0,-4z M96,100l4,0 0,4 -4,0 0,-4z M100,100l4,0 0,4 -4,0 0,-4z M108,100l4,0 0,4 -4,0 0,-4z M0,104l4,0 0,4 -4,0 0,-4z M8,104l4,0 0,4 -4,0 0,-4z M12,104l4,0 0,4 -4,0 0,-4z M16,104l4,0 0,4 -4,0 0,-4z M24,104l4,0 0,4 -4,0 0,-4z M32,104l4,0 0,4 -4,0 0,-4z M64,104l4,0 0,4 -4,0 0,-4z M68,104l4,0 0,4 -4,0 0,-4z M76,104l4,0 0,4 -4,0 0,-4z M84,104l4,0 0,4 -4,0 0,-4z M92,104l4,0 0,4 -4,0 0,-4z M104,104l4,0 0,4 -4,0 0,-4z M112,104l4,0 0,4 -4,0 0,-4z M0,108l4,0 0,4 -4,0 0,-4z M24,108l4,0 0,4 -4,0 0,-4z M40,108l4,0 0,4 -4,0 0,-4z M44,108l4,0 0,4 -4,0 0,-4z M48,108l4,0 0,4 -4,0 0,-4z M60,108l4,0 0,4 -4,0 0,-4z M64,108l4,0 0,4 -4,0 0,-4z M76,108l4,0 0,4 -4,0 0,-4z M80,108l4,0 0,4 -4,0 0,-4z M92,108l4,0 0,4 -4,0 0,-4z M100,108l4,0 0,4 -4,0 0,-4z M108,108l4,0 0,4 -4,0 0,-4z M0,112l4,0 0,4 -4,0 0,-4z M4,112l4,0 0,4 -4,0 0,-4z M8,112l4,0 0,4 -4,0 0,-4z M12,112l4,0 0,4 -4,0 0,-4z M16,112l4,0 0,4 -4,0 0,-4z M20,112l4,0 0,4 -4,0 0,-4z M24,112l4,0 0,4 -4,0 0,-4z M32,112l4,0 0,4 -4,0 0,-4z M36,112l4,0 0,4 -4,0 0,-4z M48,112l4,0 0,4 -4,0 0,-4z M56,112l4,0 0,4 -4,0 0,-4z M64,112l4,0 0,4 -4,0 0,-4z M72,112l4,0 0,4 -4,0 0,-4z M76,112l4,0 0,4 -4,0 0,-4z M80,112l4,0 0,4 -4,0 0,-4z M100,112l4,0 0,4 -4,0 0,-4z M108,112l4,0 0,4 -4,0 0,-4z " stroke="transparent" fill="black"/></svg></div>
   </div>
 </div>
-<div class="tri"><span style="--c:var(--jaune)"></span><span style="--c:var(--violet)"></span><span style="--c:var(--bleu)"></span></div>
 <footer>
   <div class="wrap">
     <div class="foot-top">
@@ -631,97 +602,70 @@ footer details p{margin-top:10px;max-width:70ch}
 </footer>
 
 <script>
-const looks={or:'images/allummoi-mini-briquet-electrique-or.webp',argent:'images/allummoi-mini-briquet-electrique-argent.webp',noir:'images/allummoi-mini-briquet-electrique-noir.webp',bleu:'images/allummoi-mini-briquet-electrique-bleu.webp',rouge:'images/allummoi-mini-briquet-electrique-rouge.webp'};
-const pick=document.getElementById('pick');
-document.querySelectorAll('.picker button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.picker button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  pick.classList.remove('swap');void pick.offsetWidth;pick.classList.add('swap');
-  pick.src=looks[b.dataset.c];
-  pick.alt='Mini briquet USB-C ALLUM’MOI coloris '+b.dataset.c+', avec sa mini dragonne';
-}));
-
-
-const FX=(()=>{
-  let ctx=null,on=true;
-  try{on=localStorage.getItem('allummoi-son')!=='off'}catch(_){}
-  const unlock=()=>{try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume()}catch(_){}};
-  ['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
-  const ok=()=>on&&ctx&&ctx.state==='running';
-  const out=v=>{const g=ctx.createGain();g.gain.value=v;g.connect(ctx.destination);return g};
-  const noise=d=>{const b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*d),ctx.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;const n=ctx.createBufferSource();n.buffer=b;return n};
-  const tone=(f,d,type,v,f2)=>{const t=ctx.currentTime,o=ctx.createOscillator(),g=out(0);o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);o.start(t);o.stop(t+d+.02)};
-  const api={
-    pop(){if(!ok())return;tone(320,.09,'sine',.25,900)},
-    tick(v=.12){if(!ok())return;const t=ctx.currentTime,n=noise(.03),f=ctx.createBiquadFilter(),g=out(0);f.type='bandpass';f.frequency.value=4200;f.Q.value=2;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.03);n.connect(f);f.connect(g);n.start(t)},
-    ting(p=1){if(!ok())return;[[2400,.18,1.1],[6620,.07,.5],[12960,.03,.25]].forEach(([f,v,d])=>tone(f*p,d,'sine',v))},
-    whoosh(){if(!ok())return;const t=ctx.currentTime,n=noise(.45),f=ctx.createBiquadFilter(),g=out(0);f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(4000,t+.35);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.15);g.gain.exponentialRampToValueAtTime(.0001,t+.45);n.connect(f);f.connect(g);n.start(t)},
-    chime(){if(!ok())return;tone(784,.35,'triangle',.2);setTimeout(()=>tone(1175,.5,'triangle',.2),120)},
-    buzz(){if(!ok())return;tone(140,.22,'square',.06,110)},
-    popc(p=1){if(!ok())return;tone(300*p,.12,'sine',.3,1000*p)},
-    get on(){return on},
-    set on(v){on=v;try{localStorage.setItem('allummoi-son',v?'on':'off')}catch(_){}}
-  };
-  return api;
-})();
-{
-  const sb=document.querySelector('.snd');
-  const paint=()=>{sb.setAttribute('aria-pressed',FX.on);sb.setAttribute('aria-label',FX.on?'Couper les bruitages':'Activer les bruitages')};
-  paint();
-  sb.addEventListener('click',()=>{FX.on=!FX.on;paint();setTimeout(()=>FX.pop(),30)});
-  document.querySelectorAll('.btn').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>FX.pop(),0)));
-  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>FX.whoosh(),0)));
-  const pitch={noir:.85,or:1,argent:1.15,bleu:.95,rouge:1.07};
-  const glow={noir:'rgba(200,200,220,.16)',or:'rgba(250,220,74,.22)',argent:'rgba(227,230,234,.2)',bleu:'rgba(63,127,224,.25)',rouge:'rgba(224,52,63,.25)'};
-  const stg=document.querySelector('.stage');
-  document.querySelectorAll('.picker button').forEach(b=>b.addEventListener('click',()=>{FX.popc(pitch[b.dataset.c]||1);if(stg)stg.style.background='radial-gradient(circle at 50% 45%,'+(glow[b.dataset.c]||glow.or)+',transparent 60%)'}));
-  document.querySelectorAll('.pform input,.pform select').forEach(i=>i.addEventListener('focus',()=>FX.tick(.08)));
-  document.querySelectorAll('.prob .w,.hook,.step,.go').forEach(el=>new MutationObserver((m,o)=>{if(el.classList.contains('in')){o.disconnect();setTimeout(()=>FX.pop(),parseFloat(getComputedStyle(el).transitionDelay)*1000||0)}}).observe(el,{attributes:true,attributeFilter:['class']}));
-}
+{const film=document.documentElement.classList.contains('film'),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll('.suite [data-r]:not(.band)').forEach(e=>io.observe(e));
+// la bande est cachée au départ : on surveille la ligne juste au-dessus
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();document.querySelector('.proof .band').classList.add('in')}},{rootMargin:'0px 0px -12% 0px'}).observe(document.querySelector('.proof .lbl'));
+// « Pas un briquet de plus » : la spirale du briquet se dessine seule, puis les 8 jetons en sortent un par un et se posent ; un appui sur une icône rejoue la sienne
+if(film){const zone=document.querySelector('.feats'),liste=[...zone.children];let partie=false,finie=false,vues=new Set();
+const spirale='<svg viewBox="0 0 34 34" fill="none" stroke="#0e0d14" stroke-width="2.6" stroke-linecap="round"><path d="M17 17c0-2 3-2 3 1 0 4-7 4-7-1 0-6 11-6 11 1 0 8-15 8-15-1C9 7 28 7 28 18"/></svg>';
+const milieu=()=>{const z=zone.getBoundingClientRect();return[z.width/2,Math.min(z.height-100,Math.max(100,(Math.max(z.top,80)+Math.min(z.bottom,innerHeight))/2-z.top))]};
+const lieu=ic=>{const z=zone.getBoundingClientRect(),b=ic.getBoundingClientRect();return[b.left-z.left+b.width/2,b.top-z.top+b.height/2,b.width/186]};
+const T=(x,y,s)=>`translate(${x}px,${y}px) scale(${s})`;
+const jeton=(ic,classe)=>{const p=document.createElement('div');p.className='piece'+classe;p.setAttribute('aria-hidden','true');p.style.cssText=ic.style.cssText;
+  p.innerHTML='<div>'+[-7,-3.5,0,3.5,7].map(e=>`<i style="transform:translateZ(${e}px)"></i>`).join('')+`<span class="face pile">${spirale}</span><span class="face avers">${ic.innerHTML}</span></div>`;zone.append(p);vues.add(p);return p};
+const pose=(f,ic,p,x,y)=>{vues.delete(p);p.remove();f.classList.add('pose');const w=document.createElement('span');w.className='onde';w.style.cssText=ic.style.cssText+`;left:${x}px;top:${y}px`;zone.append(w);w.animate([{transform:'scale(1)',opacity:.9},{transform:'scale(1.75)',opacity:0}],{duration:400,easing:'ease-out'}).onfinish=()=>w.remove()};
+const joue=f=>{const ic=f.querySelector('.ic'),[x,y,k]=lieu(ic),[cx,cy]=milieu(),p=jeton(ic,''),o={duration:880,fill:'both'};f.classList.remove('pose');
+  p.firstChild.animate([{transform:'rotateX(18deg) rotateY(-420deg)',easing:'cubic-bezier(.15,.7,.25,1)'},{transform:'rotateX(0deg) rotateY(-8deg)',offset:.42,easing:'ease-in-out'},{transform:'rotateX(0deg) rotateY(8deg)',offset:.7,easing:'cubic-bezier(.5,0,.3,1)'},{transform:'rotateX(0deg) rotateY(360deg)'}],o);
+  p.animate([{transform:T(cx,cy+150,.25),opacity:0,easing:'cubic-bezier(.15,.8,.25,1)'},{opacity:1,offset:.12},{transform:T(cx,cy,1),offset:.4,easing:'linear'},{transform:T(cx,cy-4,1.02),offset:.7,easing:'cubic-bezier(.55,0,.35,1)'},{transform:T(x,y,k),opacity:1}],o).onfinish=()=>{pose(f,ic,p,x,y);son('pastille')}};
+const son=n=>n?window.SON?.direct(n):window.SON?.coupeDirect(); // le son vit dans film.js
+const ouvre=()=>{const[cx,cy]=milieu(),R=Math.min(zone.clientWidth*.36,cy*.8,150),DESSIN=1150,ECART=115;
+  let d='';for(const a of[0,Math.PI])for(let i=0;i<=70;i++){const k=i/70,q=2+44*k,t=a+k*Math.PI*4.4;d+=(i?'L':'M')+(q*Math.cos(t)).toFixed(1)+' '+(q*Math.sin(t)).toFixed(1)}
+  const e=document.createElement('div');e.className='trace';e.setAttribute('aria-hidden','true');e.style.cssText=`left:${cx}px;top:${cy}px;width:${2*R}px;height:${2*R}px;margin:${-R}px 0 0 ${-R}px`;
+  e.innerHTML='<svg viewBox="-50 -50 100 100">'+d.split('M').slice(1).map(x=>`<path pathLength="1" d="M${x}"/>`).join('')+'</svg>';zone.append(e);
+  const fin=DESSIN+ECART*7;e.firstChild.animate([{transform:'rotate(-200deg)',easing:'cubic-bezier(.3,.6,.4,1)'},{transform:'rotate(0deg)',offset:DESSIN/(fin+350),easing:'linear'},{transform:'rotate(150deg)'}],{duration:fin+350,fill:'both'});
+  e.querySelectorAll('path').forEach(p=>{p.animate([{strokeDashoffset:1,opacity:0},{opacity:1,offset:.06},{strokeDashoffset:0,opacity:1}],{duration:DESSIN,fill:'both',easing:'cubic-bezier(.45,0,.35,1)'});
+    p.animate([{strokeDashoffset:0},{strokeDashoffset:1}],{duration:fin+300-DESSIN,delay:DESSIN+50,fill:'forwards',easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=()=>e.remove()});
+  son('spirale');
+  // chaque jeton naît au bout de la spirale, puis file à sa place
+  liste.forEach((f,n)=>{const ic=f.querySelector('.ic'),[x,y,k]=lieu(ic),p=jeton(ic,' spi'),a=n*2.4-1.2,x0=cx+R*.5*Math.cos(a),y0=cy+R*.5*Math.sin(a),o={duration:640,delay:DESSIN+50+n*ECART,fill:'both'};
+    p.firstChild.animate([{transform:'rotateY(-180deg)'},{transform:'rotateY(360deg)'}],{...o,easing:'cubic-bezier(.3,.5,.3,1)'});
+    p.animate([{transform:T(cx,cy,.04),opacity:0,easing:'cubic-bezier(.2,.7,.4,1)'},{opacity:1,offset:.1},{transform:T(x0,y0,.46),offset:.42,easing:'cubic-bezier(.5,0,.25,1)'},{transform:T(x,y,k),opacity:1}],o).onfinish=()=>{pose(f,ic,p,x,y);if(!vues.size)finie=true}})};
+const tout=()=>{if(finie)return;finie=true;son();liste.forEach(f=>f.classList.add('pose'))};
+// elle démarre quand la zone est bien à l'écran ; si on passe sans attendre, tout est déjà posé
+new IntersectionObserver((es,o)=>{const e=es.at(-1),r=e.boundingClientRect;if(!partie&&e.isIntersecting&&e.intersectionRatio>.42){partie=true;ouvre()}
+  if(r.top<innerHeight*.5&&r.bottom<innerHeight*.55){partie=true;tout();o.disconnect()}},{threshold:[0,.1,.2,.3,.42,.43,.5,.6,.7,.8,.9,1]}).observe(zone);
+liste.forEach(f=>f.onclick=()=>{if(!vues.size&&finie)joue(f)})}
+const big=document.querySelector('[data-count]');
+if(film){const co=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;co.disconnect();const t0=performance.now(),pas=t=>{const p=Math.min(1,Math.max(0,(t-t0)/1400));const n=String(Math.round((window.__TAB||53)*(1-(1-p)**3)));if(n!==big.textContent)big.textContent=n;if(p<1)requestAnimationFrame(pas);else big.dataset.done='1'};requestAnimationFrame(pas)},{threshold:.5});co.observe(big)}
+const c=document.getElementById('comptoir'),o=document.getElementById('openC'),x=document.getElementById('closeC'),ferme=()=>{if(!c.classList.contains('on'))return;c.classList.remove('on');document.body.style.overflow='';o.focus()};
+o.onclick=()=>{c.classList.add('on');document.body.style.overflow='hidden';x.focus()};x.onclick=ferme;addEventListener('keydown',e=>{if(e.key==='Escape')ferme()});
+document.getElementById('pote').href='https://wa.me/?text='+encodeURIComponent('Regarde ALLUM’MOI, le mini briquet USB-C qui se branche sur le téléphone, sans gaz ni flamme : https://wassdistrib.fr')}
+</script>
+<script>
 window.__TAB=53;
 {const big=document.querySelector('[data-count]');fetch('https://script.google.com/macros/s/AKfycbwRgImDq8CnrLV5Od39SgEIrsF-4Cdx7v8uQXgbJlaO6tfcbMR1mKhcbFy8JxyT_X_Y/exec?a=get').then(r=>r.json()).then(d=>{const n=parseInt(d&&d.count,10);if(n>=1){window.__TAB=n;if(big&&big.dataset.done)big.textContent=n;else if(big&&!big.textContent.match(/^0$/))big.textContent=n}}).catch(()=>{})}
-const f=document.querySelector('.pform'),msg=f.querySelector('.fmsg');
+{const f=document.querySelector('.pform'),msg=f.querySelector('.fmsg');
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   const sir=f.siret.value.replace(/\s/g,'');
-  if(!/^(\d{9}|\d{14})$/.test(sir)){FX.buzz();msg.className='fmsg err';msg.textContent='Indiquez un SIRET (14 chiffres) ou un SIREN (9 chiffres).';f.siret.focus();return}
+  if(!/^(\d{9}|\d{14})$/.test(sir)){msg.className='fmsg err';msg.textContent='Indiquez un SIRET (14 chiffres) ou un SIREN (9 chiffres).';f.siret.focus();return}
   const tel=f.telephone.value.replace(/[\s.\-()]/g,'');
-  if(!/^(?:(?:\+33|0033)[1-9]\d{8}|0[1-9]\d{8}|\+(?!33)\d{8,14})$/.test(tel)){FX.buzz();msg.className='fmsg err';msg.textContent='Indiquez un numéro de téléphone valide, par exemple 06 12 34 56 78.';f.telephone.focus();return}
+  if(!/^(?:(?:\+33|0033)[1-9]\d{8}|0[1-9]\d{8}|\+(?!33)\d{8,14})$/.test(tel)){msg.className='fmsg err';msg.textContent='Indiquez un numéro de téléphone valide, par exemple 06 12 34 56 78.';f.telephone.focus();return}
   msg.className='fmsg';msg.textContent='Envoi en cours…';
   try{
     const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
     if(!r.ok)throw 0;
-    f.reset();FX.chime();msg.className='fmsg ok';msg.textContent='Demande envoyée. Vous recevrez la grille tarifaire après vérification de votre SIRET.';
-  }catch(_){FX.buzz();msg.className='fmsg err';msg.textContent='L’envoi n’a pas abouti. Écrivez-nous à contact@wassdistrib.fr ou sur WhatsApp au +33 6 69 33 26 59.'}
+    f.reset();f.querySelectorAll('.ok').forEach(x=>x.classList.remove('ok'));msg.className='fmsg ok';msg.textContent='Demande envoyée. Vous recevrez la grille tarifaire après vérification de votre SIRET.';
+  }catch(_){msg.className='fmsg err';msg.textContent='L’envoi n’a pas abouti. Écrivez-nous à contact@wassdistrib.fr ou sur WhatsApp au +33 6 69 33 26 59.'}
 });
-
-{
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
-  document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
-  const big=document.querySelector('[data-count]');
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(big&&!reduce){
-    big.textContent='0';
-    const co=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;co.disconnect();
-      const t0=performance.now(),D=1400;
-      const step=t=>{const p=Math.min(1,(t-t0)/D);const nv=Math.round((window.__TAB||53)*(1-Math.pow(1-p,3)));if(nv!==+big.textContent&&nv%4===0)FX.tick(.07);big.textContent=nv;if(p<1)requestAnimationFrame(step);else{FX.ting(.7);big.dataset.done='1';big.textContent=window.__TAB||53}};
-      requestAnimationFrame(step)},{threshold:.5});
-    co.observe(big);
-  }
-}
-
-{
-  const c=document.getElementById('comptoir');
-  const open=()=>{c.classList.add('on');document.body.style.overflow='hidden';document.getElementById('closeC').focus()};
-  const close=()=>{c.classList.remove('on');document.body.style.overflow=''};
-  document.getElementById('openC').addEventListener('click',open);
-  document.getElementById('closeC').addEventListener('click',close);
-  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-  const msg='Regarde ALLUM’MOI, le mini briquet USB-C qui se branche sur le téléphone, sans gaz ni flamme : https://wassdistrib.fr';
-  document.getElementById('pote').href='https://wa.me/?text='+encodeURIComponent(msg);
-}
+// une case bien remplie prend une couleur de la marque
+[...f.querySelectorAll('label:not([hidden] label)>input,label>select')].forEach((c,i)=>{c.style.setProperty('--k',['var(--jaune)','var(--violet)','var(--bleu)'][i%3]);c.oninput=()=>c.classList.toggle('ok',!!c.value&&c.checkValidity())});
+const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){f.classList.add('vu');o.disconnect()}},{rootMargin:'0px 0px -25% 0px'});o.observe(f.querySelector('.perks'))}
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script>{try{const q=qrcode(0,"M");q.addData("https://wassdistrib.fr/contact");q.make();document.getElementById("qr").innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(_){}}</script>
+<script src="three.min.js"></script>
+<script src="film.js"></script>
+<script src="sachet.js"></script>
 <script>
 /* Statistiques de visites : sans cookies, rien de personnel.
    Ville approximative demandée à get.geojs.io ; l'adresse IP n'est jamais enregistrée.
