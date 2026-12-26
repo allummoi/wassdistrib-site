@@ -49,6 +49,41 @@ header{position:sticky;top:0;z-index:20;background:rgba(22,18,48,.97)}
 .brand small{display:block;font-size:clamp(7px,2vw,9px);font-weight:700;color:var(--gris);letter-spacing:.1em;margin-top:-2px}
 .navr{display:flex;align-items:center;gap:8px}
 .snd{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.25);background:transparent;color:var(--jaune);cursor:pointer}
+/* première visite : « Monte le son ! » avant le film */
+.bienv{display:none}
+.bienvenue{overflow:hidden}
+.bienvenue .bienv{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;padding:24px;text-align:center;background:rgba(17,14,38,.95);color:var(--blanc);overflow:hidden auto}
+.bienv .musique{flex:none;display:flex;align-items:center;justify-content:center;height:190px;margin:4px 0 0}
+.bienv .rond{position:relative;flex:none;width:118px;height:118px;margin:0 38px;border-radius:50%;display:grid;place-items:center;color:var(--noir);animation:bat .6s infinite}
+.bienv .rond::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--bleu);border:3px solid #000}
+.bienv .rond svg{position:relative}
+.bienv .rond i{position:absolute;border-radius:50%;background:var(--bleu)}
+.bienv .rond i:nth-child(1){inset:-30px;opacity:.15;animation:souffle .6s infinite}
+.bienv .rond i:nth-child(2){inset:-14px;opacity:.3;animation:souffle .6s .03s infinite}
+.bienv .rond i:nth-child(3){inset:-30px;opacity:0;animation:halo 1.2s .15s cubic-bezier(.2,.7,.3,1) infinite}
+@keyframes bat{0%,45%,100%{transform:scale(1)}16%{transform:scale(1.08)}}
+@keyframes souffle{0%,50%,100%{transform:scale(1)}18%{transform:scale(1.13)}}
+@keyframes halo{0%{transform:scale(1);opacity:.14}100%{transform:scale(1.72);opacity:0}}
+.bienv .bars{display:flex;align-items:center;gap:7px}.bienv .bars:first-child{flex-direction:row-reverse}
+.bienv .bars i{width:9px;height:72px;border-radius:9px;background:var(--bleu);animation:barres .62s ease-in-out infinite alternate}
+.bienv .bars i:nth-child(1){animation-duration:.42s;--h:1}.bienv .bars i:nth-child(2){animation-duration:.55s;opacity:.88;--h:.86}.bienv .bars i:nth-child(3){animation-duration:.37s;opacity:.76;--h:.74}.bienv .bars i:nth-child(4){animation-duration:.6s;opacity:.64;--h:.62}.bienv .bars i:nth-child(5){animation-duration:.46s;opacity:.5;--h:.5}.bienv .bars i:nth-child(6){animation-duration:.52s;opacity:.38;--h:.4}
+@keyframes barres{0%{transform:scaleY(.2)}100%{transform:scaleY(var(--h))}}
+@media(max-width:370px){.bienv .bars i:nth-child(n+5){display:none}}
+@media(max-height:560px){.bienv .musique{height:150px}}
+@media(max-height:460px){.bienvenue .bienv{gap:8px;padding:8px}.bienv .musique{height:112px;zoom:.72}.bienv .petit{max-width:none}.bienv .gros{font-size:32px}.bienv .avec{padding:13px 28px;margin-top:4px}.bienv .sans{padding:6px}}
+.sec .hero *{transition:none!important}
+/* sortie : le bleu remplit l'écran, puis s'ouvre en rond sur le site */
+.iris{position:fixed;inset:0;z-index:61;overflow:hidden;pointer-events:none}
+.iris b{position:absolute;left:50%;top:62%;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--bleu);animation:remplit .38s cubic-bezier(.5,0,.8,.4) forwards}
+.iris.ouvre b{top:42%;background:none;box-shadow:0 0 0 250vmax var(--bleu);animation:ouvre .6s cubic-bezier(.3,.1,.3,1) forwards}
+@keyframes remplit{from{transform:scale(0)}to{transform:scale(calc(var(--d)*1))}}
+@keyframes ouvre{from{width:0;height:0;margin:0}to{width:260vmax;height:260vmax;margin:-130vmax}}
+.bienv .gros{font-weight:900;font-size:clamp(34px,10vw,56px);line-height:1.05;margin:0}
+.bienv .petit{font-weight:600;font-size:16px;line-height:1.4;color:var(--gris);max-width:290px;margin:0}
+.bienv .avec{font:900 18px Montserrat,sans-serif;padding:19px 34px;border:2px solid #000;border-radius:999px;background:#67C3EE;color:var(--noir);box-shadow:5px 5px 0 #000;cursor:pointer;margin-top:12px}
+.bienv .avec:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
+.bienv .sans{font:700 14px Montserrat,sans-serif;padding:12px;background:none;border:0;color:var(--gris);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bienv:focus{outline:0}
 .wa{background:var(--violet);color:var(--noir);border-color:transparent}
 .snd .off,.snd[aria-pressed=false] .on{display:none}.snd[aria-pressed=false] .off{display:inline}.snd[aria-pressed=false]{color:var(--gris)}
 
@@ -345,10 +380,15 @@ footer{position:relative;z-index:2}
 // Film 3D seulement si l'appareil sait l'afficher et si la personne n'a pas demandé moins d'animations.
 // Sinon : la même page, avec les mêmes textes et les images actuelles.
 {let gl=null;try{gl=document.createElement('canvas').getContext('webgl2')}catch(e){}
-if(gl&&!matchMedia('(prefers-reduced-motion:reduce)').matches){gl.getExtension('WEBGL_lose_context')?.loseContext();document.documentElement.classList.add('film');if(scrollY<40)document.documentElement.classList.add('intro')}}
+if(gl&&!matchMedia('(prefers-reduced-motion:reduce)').matches){gl.getExtension('WEBGL_lose_context')?.loseContext();document.documentElement.classList.add('film');if(scrollY<40)document.documentElement.classList.add('intro');
+// première visite : on propose le son avant le film
+let deja=1;try{deja=localStorage.getItem('allummoi-accueil')}catch(e){}if(!deja&&scrollY<40&&!location.hash)document.documentElement.classList.add('bienvenue')}}
 </script>
 </head>
 <body>
+<div class="bienv" id="bienv" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="bienvt"><div class="musique" aria-hidden="true"><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rond"><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+<p class="gros" id="bienvt">Monte le son&nbsp;!</p><p class="petit">Ça commence. C’est bien mieux avec le son.</p>
+<button class="avec" type="button" data-son="1">Entrer avec le son</button><button class="sans" type="button" data-son="0">Continuer sans le son</button></div>
 <div id="decor" aria-hidden="true"></div>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="stripes"></div>

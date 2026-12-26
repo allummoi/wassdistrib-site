@@ -61,6 +61,14 @@ const paint=()=>{const a=!!FX.actif;$('snd').setAttribute('aria-pressed',a);$('s
 // premier appui en haut de page : le film d'ouverture repart, cette fois avec le son
 let rejoue=null;$('snd').onclick=()=>{if(!FX.entendu&&rejoue&&scrollY<60){FX.on=true;FX.entendu=true;FX.pret().then(()=>{paint();rejoue()}).catch(()=>{});return}
   FX.on=!FX.on;paint()};paint();
+// écran « Monte le son ! » : le même appui met (ou coupe) le son et fait partir le film du début
+const bienv=$('bienv');if(bienv){let parti=false;const entre=son=>{if(parti)return;parti=true;try{localStorage.setItem('allummoi-accueil','1')}catch{}
+    // le son est débloqué tout de suite, pendant l'appui ; le film part quand le bleu s'ouvre
+    FX.on=son;if(son){FX.unlock();FX.pret().catch(()=>{})}
+    const iris=document.createElement('div');iris.className='iris';iris.innerHTML='<b></b>';iris.style.setProperty('--d',Math.ceil(Math.hypot(innerWidth,innerHeight)/9));document.body.append(iris);
+    setTimeout(()=>{root.classList.add('sec');root.classList.remove('bienvenue');paint();rejoue?.();setTimeout(()=>root.classList.remove('sec'),120);iris.classList.add('ouvre');setTimeout(()=>iris.remove(),650)},400)};
+  for(const b of bienv.querySelectorAll('button'))b.onclick=()=>entre(b.dataset.son==='1');
+  if(root.classList.contains('bienvenue')){bienv.focus({preventScroll:true});addEventListener('keydown',e=>{if(e.key==='Escape'&&!parti)entre(false)})}}
 const presse=i=>boutons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
 
 /* ---------- Version simple : mêmes textes, images actuelles ---------- */
