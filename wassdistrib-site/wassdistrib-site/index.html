@@ -81,6 +81,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(22,18,48,.97)}
 .bienv .gros{font-weight:900;font-size:clamp(34px,10vw,56px);line-height:1.05;margin:0}
 .bienv .petit{font-weight:600;font-size:16px;line-height:1.4;color:var(--gris);max-width:290px;margin:0}
 .bienv .avec{font:900 18px Montserrat,sans-serif;padding:19px 34px;border:2px solid #000;border-radius:999px;background:#67C3EE;color:var(--noir);box-shadow:5px 5px 0 #000;cursor:pointer;margin-top:12px}
+.bienv .avec{display:inline-flex;align-items:center;gap:12px;font-size:22px;padding:19px 26px;white-space:nowrap}
+.bienv .marque{display:inline-block;margin:-8px 0;padding:7px 11px;background:var(--noir);color:var(--jaune);font-size:21px;line-height:1;text-shadow:2px 2px 0 #000;border-top:4px solid var(--violet);border-bottom:4px solid var(--blanc);transform:rotate(-3.5deg)}
+@media(max-width:350px){.bienv .avec{font-size:19px;padding:18px 20px;gap:10px}.bienv .marque{font-size:18px}}
 .bienv .avec:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
 .bienv .sans{font:700 14px Montserrat,sans-serif;padding:12px;background:none;border:0;color:var(--gris);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .bienv:focus{outline:0}
@@ -388,7 +391,7 @@ let deja=1;try{deja=localStorage.getItem('allummoi-accueil')}catch(e){}if(!deja&
 <body>
 <div class="bienv" id="bienv" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="bienvt"><div class="musique" aria-hidden="true"><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rond"><i></i><i></i><i></i><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></span><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
 <p class="gros" id="bienvt">Monte le son&nbsp;!</p><p class="petit">Ça commence. C’est bien mieux avec le son.</p>
-<button class="avec" type="button" data-son="1">Entrer avec le son</button><button class="sans" type="button" data-son="0">Continuer sans le son</button></div>
+<button class="avec" type="button" data-son="1"><span class="marque">ALLUM’MOI</span> <span>le son</span></button><button class="sans" type="button" data-son="0">Continuer sans le son</button></div>
 <div id="decor" aria-hidden="true"></div>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="stripes"></div>
