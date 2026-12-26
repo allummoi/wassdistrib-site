@@ -53,6 +53,9 @@ const FX=(()=>{
     arrivee(n){if(!ok())return;if(n==='boum')this.entendu=true;const{mix}=piece();if(!passage){passage=c.createGain();passage.connect(mix)}ARRIVEE[n](passage,c.currentTime)},
     clic(){if(!ok())return;const t=c.currentTime,coup=(a,f0,f1,d,v,type='sine')=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t+a);g.gain.exponentialRampToValueAtTime(v,t+a+.002);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);g.connect(c.destination);osc(type,f0,t+a,d+.01,g).frequency.exponentialRampToValueAtTime(f1,t+a+d*.45)};
       coup(0,1500,800,.022,.2,'triangle');coup(.07,520,210,.05,.2,'triangle');coup(.072,340,150,.13,.42)},
+    // le compteur des bureaux de tabac : « tic tic tic », puis « ti-ting ! »
+    tic(){if(!ok())return;piece();const t=c.currentTime,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=salle.bruit;f.type='bandpass';f.frequency.value=4200;f.Q.value=2;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+.03);s.connect(f).connect(g).connect(c.destination);s.start(t,Math.random()*.8,.04)},
+    ting(){if(!ok())return;const t=c.currentTime;for(const[a,p,v]of[[0,.8,1],[.13,1.07,1.1]])for(const[f,n,d]of[[2400,.18,1.1],[6620,.07,.5],[12960,.03,.25]]){const g=c.createGain();g.gain.setValueAtTime(.0001,t+a);g.gain.linearRampToValueAtTime(n*v,t+a+.005);g.gain.exponentialRampToValueAtTime(.0001,t+a+d);g.connect(c.destination);osc('sine',f*p,t+a,d+.02,g)}},
     pret:()=>c?c.resume():Promise.reject(),
     get actif(){return ok()},get on(){return on},set on(v){on=v;if(!v){coupe();coupeDirect()}try{localStorage.setItem('allummoi-son',v?'on':'off')}catch{}}};
 })();
